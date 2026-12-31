@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<!-- saved from url=(0103)https://ipi-nastava.ba/moodle/pluginfile.php/15645/mod_resource/content/1/UuAP%20-%20Auditorne%208.html -->
+<html lang="bs" class="reveal-full-page"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auditorne vježbe 8 — Pandas Murder Mystery</title>
+<link rel="stylesheet" href="./reveal.min.css">
+<link rel="stylesheet" href="./white.min.css">
+<link rel="stylesheet" href="./github.min.css">
+<style>
+  :root {
+    --ipit-blue: #1a3f6e;
+    --ipit-light: #3a6ea8;
+    --ipit-accent: #c0392b;
+    --code-bg: #f4f6f9;
+    --evidence-green: #27ae60;
+    --hint-orange: #e67e22;
+  }
+
+  .reveal {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 32px;
+  }
+
+  .reveal .slide-number { color: var(--ipit-blue); font-size: 14px; }
+
+  /* Title slide */
+  .reveal .naslov-slide h1 {
+    color: white;
+    font-size: 1.3em;
+    text-shadow: 1px 2px 4px rgba(0,0,0,0.4);
+  }
+  .reveal .naslov-slide {
+    background: linear-gradient(135deg, var(--ipit-blue) 0%, var(--ipit-light) 100%);
+    border-radius: 8px;
+    padding: 20px;
+  }
+
+  /* Section divider slides */
+  .reveal .divider {
+    background: var(--ipit-blue);
+    border-radius: 8px;
+  }
+  .reveal .divider h2 { color: white; font-size: 1.1em; border: none; }
+  .reveal .divider p  { color: #cde; font-size: 0.6em; }
+
+  /* Standard slide heading */
+  .reveal h2 {
+    color: var(--ipit-blue);
+    font-size: 0.85em;
+    border-bottom: 3px solid var(--ipit-light);
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+    text-align: left;
+  }
+  .reveal h3 {
+    color: var(--ipit-blue);
+    font-size: 0.72em;
+    text-align: left;
+  }
+
+  /* Lists */
+  .reveal ul { font-size: 0.72em; text-align: left; }
+  .reveal ul li { margin-bottom: 8px; line-height: 1.4; }
+  .reveal ul ul { font-size: 0.9em; }
+  .reveal ul ul li { margin-bottom: 4px; }
+
+  /* Code blocks */
+  .reveal pre {
+    width: 100%;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    border-left: 4px solid var(--ipit-light);
+    border-radius: 4px;
+    font-size: 0.55em;
+    margin: 8px 0;
+  }
+  .reveal code.hljs { padding: 12px 16px; background: var(--code-bg); }
+  .reveal p code, .reveal li code {
+    background: var(--code-bg);
+    color: var(--ipit-accent);
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 0.85em;
+  }
+
+  /* Tables */
+  .reveal table { font-size: 0.58em; width: 100%; border-collapse: collapse; }
+  .reveal table th {
+    background: var(--ipit-blue);
+    color: white;
+    padding: 6px 10px;
+    text-align: left;
+  }
+  .reveal table td { padding: 5px 10px; border-bottom: 1px solid #ddd; }
+  .reveal table tr:nth-child(even) td { background: #f0f4f9; }
+
+  /* Callout boxes */
+  .lekcija {
+    background: #e8f4fd;
+    border-left: 5px solid var(--ipit-light);
+    border-radius: 4px;
+    padding: 10px 16px;
+    margin-top: 12px;
+    font-size: 0.65em;
+    text-align: left;
+  }
+  .lekcija strong { color: var(--ipit-blue); }
+
+  .upozorenje {
+    background: #fdf3e7;
+    border-left: 5px solid var(--hint-orange);
+    border-radius: 4px;
+    padding: 10px 16px;
+    margin-top: 12px;
+    font-size: 0.65em;
+    text-align: left;
+  }
+
+  .dokaz {
+    background: #e8fdf0;
+    border-left: 5px solid var(--evidence-green);
+    border-radius: 4px;
+    padding: 10px 16px;
+    margin-top: 12px;
+    font-size: 0.65em;
+    text-align: left;
+  }
+  .dokaz strong { color: #1a7a42; }
+
+  .rjesenje {
+    background: #fef9e7;
+    border: 2px solid var(--hint-orange);
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 0.62em;
+    text-align: left;
+  }
+
+  /* Two-column layout */
+  .cols { display: flex; gap: 20px; align-items: flex-start; }
+  .col  { flex: 1; }
+
+  /* Zadatak badge */
+  .zadatak-badge {
+    display: inline-block;
+    background: var(--ipit-blue);
+    color: white;
+    padding: 2px 12px;
+    border-radius: 20px;
+    font-size: 0.5em;
+    vertical-align: middle;
+    margin-left: 8px;
+  }
+  .hint-badge {
+    display: inline-block;
+    background: var(--hint-orange);
+    color: white;
+    padding: 2px 12px;
+    border-radius: 20px;
+    font-size: 0.5em;
+    vertical-align: middle;
+    margin-left: 8px;
+  }
+  .rjesenje-badge {
+    display: inline-block;
+    background: var(--evidence-green);
+    color: white;
+    padding: 2px 12px;
+    border-radius: 20px;
+    font-size: 0.5em;
+    vertical-align: middle;
+    margin-left: 8px;
+  }
+
+  /* Footer */
+  .reveal .footer {
+    position: fixed;
+    bottom: 8px;
+    left: 20px;
+    font-size: 12px;
+    color: #aaa;
+  }
+
+  .reveal .highlight-red { color: var(--ipit-accent); font-weight: bold; }
+  .reveal .highlight-blue { color: var(--ipit-blue); font-weight: bold; }
+
+  /* Eliminate arrow */
+  .eliminate { color: var(--ipit-accent); }
+  .survive { color: var(--evidence-green); font-weight: bold; }
+</style>
+<style type="text/css">.hljs-ln{border-collapse:collapse}.hljs-ln td{padding:0}.hljs-ln-n:before{content:attr(data-line-number)}</style><style>:root .inset-x-0[x-data="adblockBanner()"], :root #hero a[download="Unicore.zip"], :root body > div[data-captcha-enable="true"] > div.cleanslate[id^="google-captcha-"] > div.captcha-box, :root html > #__cf_challenge_host__, :root html[data-scrapbook-source][data-scrapbook-create][data-scrapbook-title] > body.no-js > div.main-wrapper[role="main"] > div.main-content, :root html > body.body > div.container > div.content > form > table.optoutForm, :root html > body > div.container > form#unsubscribe-form[onsubmit="submitUnsubscribeForm(event)"], :root html[lang] > body:not([class]):not([id]):not([style]) > div.background-container > div.container > div.captcha-box, :root #plcontent > #bw-cf-root, :root body[data-m][style] > footer ~ #plcontent > #plgate, :root div.grid[aria-hidden="true"]:not([id]):not([style]) + main:not([class]):not([id]):not([style]) ~ div[style="position: fixed; inset: 0px; z-index: 2147483647;"]:not([class]):not([id]), :root html[data-page="macos-download"] > body[data-platform="macos"] > .app_wrap, :root body > .main-wrapper > .main-content > .intro > .checkbox-window, :root html > .cfmd-shadow-host, :root .wp-singular > iframe[srcdoc][allowfullscreen][allow*="clipboard-write"][style*="2147483647"], :root html > #nc-cover:not(body), :root body > .cf-root, :root .cjs-container > #checkbox-window, :root .wp-singular > div[data-sm][style*="2147483647"] > iframe[style*="100%"][allow*="clipboard-write"], :root #ipBar + .main, :root #mainBtn[onclick="startVerify()"], :root #turnstile[onclick="handleClick()"], :root body > .page > .verify-row, :root body > .page > #mainVerifyRow, :root body.wp-singular > div[id$="-overlay"] > div[id$="-container"] > div[class*="-container"] > div[id$="-checkbox-window"], :root html[lang] > body.ishome > div.adult + main.main, :root .flex a[href^="https://s.smartfloralab.com/"], :root div[data-ad-slot-name], :root .post-template-default a[href^="https://go."][href*="/smartpop/"], :root .container a[title="AI Jerk OFF"][href][target="_blank"], :root body > #mdl-register.modal.anm-e.regnow, :root .flex a[href^="http://adpostup.com/"], :root #app-root ~ a[href][target="_blank"][style="position: fixed;top: 0;left: 0;width: 100%;height: 100%;display: block;z-index: 9999999;cursor: auto"], :root #wrapper ~ a[href][target="_blank"][style="position: fixed;top: 0;left: 0;width: 100%;height: 100%;display: block;z-index: 9999999;cursor: auto"], :root .header ~ div[style^="position:fixed;inset:0;z-index:2147483647;background:black;opacity:0.01;height:"], :root #app a[href^="https://t.nettrck.store/"], :root img[width="728"][height="90"], :root button.btn[data-openuri*="/4/"], :root #adbtm[onclick="badr();"], :root a[href^="https://www.polybuzz.ai/"] img.responsive-image, :root .kln > a[href^="https://www.polybuzz.ai/"], :root html[lang][style^="--main-bg-color"] > body:not([class]):not([id]) > div#container[style="visibility: visible;"] > div#banner[style="opacity:0"] ~ main:not([class]):not([id]) > div#message, :root #donate > a[href][style][onclick="thank_you()"][target="_blank"][rel="nofollow"], :root .container a[href^="https://insensitiveshoweraudible.com/"], :root .jwplayer ~ div[style="position:absolute;top:0;left:0;width: 100%;height: 100%;z-index:2147483647"], :root div[style^="position: fixed; inset: 0px; z-index: 2147483647; background: black; opacity: 0.01"], :root .skel-layers-fixed a[href*=".com/smartpop/"], :root [style^="position: fixed; inset: 0px; z-index: 2147483647; background-color: transparent; pointer-events: auto; cursor: auto; margin: 0px; padding: 0px; display: block;"], :root body.glue-body > #cf-modal-overlay, :root .ads-iframe:not([style="position: absolute; left: -10px; top: -10px;"]), :root .ad-content:not(:empty), :root div[style="position: fixed; display: block; width: 100%; height: 100%; inset: 0px; background-color: rgba(0, 0, 0, 0); z-index: 300000;"], :root #weatherad:not(:empty), :root #topbannerad:not(:empty), :root #topBannerAd:not(:empty), :root #ad_img:not(:empty), :root #adContext:not(:empty), :root .ad-300x250:not(.ads), :root [data-ad-width]:not([style$="left: -10000px !important; top: -1000px !important;"]):not(.adsbygoogle), :root .adunit:not(.text-ad), :root .adslot_1:not(.text-ad), :root #ads-footer:not([style^="position: absolute; left: -5000px"]), :root a.tdn[href^="https://landing.brazzersnetwork.com/"], :root #ads-1:not([style^="position: absolute; left: -5000px"]), :root #adframe:not(frameset):not([style^="position: absolute; left: -5000px"]), :root #ad_slot:not([style^="position: absolute; left: -5000px"]), :root #ad_big:not([style^="position: absolute; left: -5000px"]), :root #ad_area:not([style^="position: absolute; left: -5000px"]), :root #ad_300:not([style^="position: absolute; left: -5000px"]), :root a[dontfo=""][style$="position: absolute; z-index: 2147483647;"], :root [href^="https://join.enjoyx.com/track/"], :root a[href*=".click/?z="][href*="&n"], :root [href^="//taghaugh.com/"], :root div[class$="player-promo-col"], :root [href^="https://www.safestcontentgate.com/"], :root [href^="//cadsecs.com/"], :root [href^="//mellowads.com/"], :root .cjs-container > #verify-window, :root [href^="https://fireads.online/"], :root html[lang="vi"] .sspp-area, :root html[lang="tr"] > body.has-footer-ad.has-pageskin-desktop a.pageskin-desktop-wrapper, :root html[lang="tr"] #aa-wp .container-ads-adjustment, :root body > a.visible[id][href][target="_blank"], :root body > div[style="position: fixed; inset: 0px; z-index: 2147483647; background: transparent; cursor: pointer;"], :root #videojs ~ div[style="position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; z-index: 2147483646;"], :root html > #bw-rc-host, :root .close-btn4[onclick="closeAd4()"], :root .close-btn3[onclick="closeAd3()"], :root .close-btn[onclick="closeAd()"], :root #go-to-top + div[id][class], :root .bb ~ main#container .containerAds, :root #midadd:not(:empty), :root #adzerk:not(:empty), :root #advert-header:not(:empty), :root div.card > div#cbRow.checkbox-row[onclick="startVerify()"], :root #tongkatlol ~ script[src^="/shrinke/js/"] ~ .main-content-box > div[style="width:100%;height:110px"], :root body > div[style$="z-index: 2147483647; top: 0px; left: 0px; position: fixed; display: block;"], :root html > body > div.container.m-p > #checkbox-window.checkbox-window, :root .container a[href^="https://seduced.com"][href*="ref="], :root #kt_player .fp-brand, :root a[id][href="https://toolkitspro.com"][rel^="noopener noreferrer"], :root #kt_player #ads_iframe, :root .header-container a[href^="https://candyai.gg/"], :root [src^="//dombnrs.com/"], :root #kt_player ~ #sp-player, :root [href^="https://klsdee.com/"], :root [href^="//producebreed.com/"], :root #modern-player-root ~ div[id^="custom-invisible-overlay-"][class^="custom-popup-overlay-"], :root [href="//xxxrevpushclcdu.com/app.webp"], :root [href^="https://adult.xyz/"], :root .code-block a[href^="https://ewxerd.site/"], :root [href^="https://popcash.net/"], :root a[href^="http://www.poweredbyliquidfire.mobi/"], :root [href^="https://t.mobtyb.com/"], :root [data-lnguri*="vipbox"], :root .reklama:not(.ads), :root a[href^="https://syndication.exdynsrv.com/splash.php"], :root [href*="/afu.php"], :root span[id^="ezoic-pub-ad-placeholder-"], :root ins.adsbygoogle[data-ad-slot], :root ins.adsbygoogle[data-ad-client], :root img[src^="https://s-img.adskeeper.com/"], :root #download a[download="Unicore.zip"], :root guj-ad, :root body[data-clipboard-code] > .main-wrapper, :root gpt-ad, :root div#spot-holder.spot-holder[style="display: block;"], :root div[ow-ad-unit-wrapper], :root div[id^="zergnet-widget"], :root html[lang] > body:not([class]):not([id]):not([style]) > div.container > div.recaptcha-box, :root div[id^="vuukle-ad-"], :root div[id^="taboola-stream-"], :root div[id^="sticky_ad_"], :root div[id^="st"][style^="z-index: 999999999;"], :root div[id^="rc-widget-"], :root html > body > div.content > dl > dd.dd1 > div.min_sider > form#form1[action="unsubscribe.php"], :root div[id^="mrec-leaderboard-"], :root div[id^="gpt_ad_"], :root div[id^="ezoic-pub-ad-"], :root .code-block a[target="_blank"][href^="https://"][href*=".com/"][href*="?key="], :root div[id^="dfp-ad-"], :root div[id^="crt-"][style], :root div[id^="adspot-"], :root a[onclick="openAuc();"], :root ps-connatix-module, :root div[id^="ad_position_"], :root [data-ad-module]:not([style$="left: -10000px !important; top: -1000px !important;"]):not(.adsbygoogle), :root a[id][href="https://chpadblock.com/"][rel^="noopener noreferrer"], :root div[id^="ad-div-"], :root div[id*="ScriptRoot"], :root div[id*="MarketGid"], :root #banner468:not([style^="position: absolute; left: -5000px"]), :root div[data-id-advertdfpconf], :root div[data-dfp-id], :root div[style="top: 0px; left: 0px; width: 1287px; height: 500px; position: fixed; z-index: 2147483647;"], :root hl-adsense, :root div[data-contentexchange-widget], :root div[data-alias="300x250 Ad 2"], :root div[data-adzone], :root #buy-sell-ads:not(:empty), :root div[data-adunit-path], :root div[data-adname], :root div[data-ad-targeting], :root div[data-ad-region], :root div[data-ad-placeholder], :root div[aria-label="Ads"], :root .google-ad:not(.testAd), :root display-ads, :root #ad_space:not([style^="position: absolute; left: -5000px"]), :root display-ad-component, :root atf-ad-slot, :root aside[id^="adrotate_widgets-"], :root div[style^="position:fixed;inset:0px;z-index:2147483647;background:black;opacity:0.01"], :root aside[aria-label="retailmedia.complimentarySponsored"], :root html[lang] > body#body > * > div.cvh.BlockClicksActivityBusy, :root amp-fx-flying-carpet, :root amp-embed[type="taboola"], :root html > #nochain-demo-frame:not(body), :root html[lang="tr"] #aa-wp .rnd-ads-adjustment, :root amp-connatix-player, :root div[id^="google_dfp_"], :root ad-slot, :root a[href^="https://www.purevpn.com/"][href*="&utm_source=aff-"], :root a[href^="https://www.onlineusershielder.com/"], :root html[lang="tr"] > body.has-footer-ad.has-pageskin-desktop a.pageskin-click-right, :root a[href^="https://financeads.net/tc.php?"], :root a[href^="https://www.mrskin.com/tour"], :root a[href^="https://www.infowarsstore.com/"] > img, :root a[href^="https://www.highperformancecpmgate.com/"], :root amp-ad, :root a[href^="https://www.highcpmrevenuenetwork.com/"], :root a[href^="https://www.get-express-vpn.com/offer/"], :root a[href^="https://lnkxt.bannerator.com/"], :root a[href^="https://www.geekbuying.com/dynamic-ads/"], :root #cmdTextDisplay ~ *, :root [href^="https://groorsoa.net/"], :root a[href*=".sadbaguette.com/"], :root a[href^="https://www.financeads.net/tc.php?"], :root a[href^="https://www.effectiveratecpm.com/"], :root [href^="https://www.herbanomic.com/"] > img, :root a[href^="https://www.dql2clk.com/"], :root [data-template-type="nativead"], :root a[href^="https://www.adultempire.com/"][href*="?partner_id="], :root a[href^="https://www.nutaku.net/signup/landing/"], :root a[href^="https://www.dating-finder.com/signup/?ai_d="], :root a[href^="https://wolf-327b.com/"], :root body > .content-wrapper > .cf-wrap, :root [data-ad-manager-id]:not([style$="left: -10000px !important; top: -1000px !important;"]):not(.adsbygoogle), :root a[href^="https://voluum.prom-xcams.com/"], :root a[href^="https://twinrdsyte.com/"], :root .category-ads:not(html):not(body):not(.post), :root a[href^="https://twinrdsrv.com/"], :root [href="https://snvhost.com/"], :root a[href^="https://trk.nfl-online-streams.club/"], :root a[href^="https://tracking.avapartner.com/"], :root a[href^="https://track.wg-aff.com"], :root a[href^="https://track.ultravpn.com/"], :root a[href^="https://track.afcpatrk.com/"], :root [href="https://t.me/Russia_Vs_Ukraine_War3"], :root a[href^="https://track.adform.net/"], :root a[href^="https://torguard.net/aff.php"] > img, :root .menu-item a[href^="https://go.rmhfrtnd.com"], :root [data-identity="adhesive-ad"], :root a[href^="https://tc.tradetracker.net/"] > img, :root a[href^="https://tatrck.com/"], :root [href^="https://zstacklife.com/"] img, :root a[href^="https://click.candyoffers.com/"], :root a[href^="https://t.aslnk.link/"], :root .container a[href^="https://go.mavrtracktor.com/"], :root a[onmousedown^="this.href='https://paid.outbrain.com/network/redir?"], :root a[href^="https://t.ajump1.com/"], :root a[href^="https://t.adating.link/"], :root a[href^="https://go.trackitalltheway.com/"], :root [href^="https://track.fiverr.com/visit/"] > img, :root a[href^="https://syndication.exoclick.com/"], :root a[href^="https://syndication.dynsrvtbg.com/"], :root div[data-alias="300x250 Ad 1"], :root a[href^="https://syndicate.contentsserved.com/"], :root a[href^="https://svb-analytics.trackerrr.com/"], :root a[onmousedown^="this.href='https://paid.outbrain.com/network/redir?"] + .ob_source, :root a[href^="http://www.iyalc.com/"], :root a[href^="https://claring-loccelkin.com/"], :root a[href^="https://stardomcoit.com/"], :root a[href^="https://track.aftrk5.com/"], :root a[href^="https://slkmis.com/"], :root a[href^="https://myclick-2.com/"], :root a[href^="https://sexynearme.com/"], :root a[href^="https://s.zlinkt.com/"], :root a[href^="https://s.zlinkr.com/"], :root bottomadblock, :root a[href^="https://s.zlinkd.com/"], :root a[href^="https://ad.doubleclick.net/"], :root a[href^="https://static.fleshlight.com/images/banners/"], :root a[href^="https://s.zlink7.com/"], :root a[href^="https://s.ma3ion.com/"], :root a[href^="https://www.privateinternetaccess.com/"] > img, :root a[href^="https://s.gentlefieldpattern.com/"], :root a[href^="https://s.eunow4u.com/"], :root a[href^="https://random-affiliate.atimaze.com/"], :root #downloadAd:not(:empty), :root #kt_player > div[style$="display: block;"][style*="inset: 0px;"], :root a[href^="https://quotationfirearmrevision.com/"], :root a[href^="https://pubads.g.doubleclick.net/"], :root a[href^="https://prf.hn/click/"][href*="/camref:"] > img, :root a[href^="https://www.dating-finder.com/?ai_d="], :root a[href^="https://serve.awmdelivery.com/"], :root a[href^="https://prf.hn/click/"][href*="/adref:"] > img, :root .page-layout a[href^="https://hashcounts.com/"], :root app-ad, :root [href^="https://ap.octopuspop.com/click/"] > img, :root a[href^="https://postback1win.com/"], :root html[lang] > body#body > * > div.cv-xwrapper > div.cvc > div.cv-inner, :root [href^="https://go.mavrtracktor.com/"], :root a[href^="https://a.adtng.com/"], :root a[href^="https://playnano.online/offerwalls/?ref="], :root a[href^="https://mmwebhandler.aff-online.com/"], :root a[href^="https://www.bet365.com/"][href*="affiliate="], :root a[href^="https://pb-track.com/"], :root a[href^="https://pb-front.com/"], :root a[href^="https://paid.outbrain.com/network/redir?"], :root a[href^="https://streamate.com/landing/click/"], :root div[class^="Adstyled__AdWrapper-"], :root a[href^="https://osfultrbriolenai.info/"], :root a[href^="https://upsups.click/"], :root .ad-placeholder:not(#detect, #detect_ad_empire, #filter_ads_by_classname, .adsbox), :root a[href^="https://ndt5.net/"], :root a[href^="https://natour.naughtyamerica.com/track/"], :root a.poly-title[href^="https://www.polybuzz.ai/"], :root a[href^="https://mediaserver.entainpartners.com/renderBanner.do?"], :root [data-ad-name], :root a[href^="https://loboclick.com/"], :root a[href^="https://lead1.pl/"], :root .cta-button[onclick="openUpdateModal()"], :root a[href^="https://landing.brazzersnetwork.com/"], :root a[href^="https://join.bannedsextapes.com/track/"], :root [href^="https://exi8ef83z9.com/"], :root a[href^="https://jaxofuna.com/"], :root a[href^="https://italarizege.xyz/"], :root .category-ad:not(html):not(body):not(.post), :root a[href^="https://s.happyleafmotion.com/"], :root a[href^="https://identicaldrench.com/"], :root #adsquare:not([style^="position: absolute; left: -5000px"]), :root a[href^="https://golinks.work/"], :root a[href^="https://go.xxxjmp.com"], :root [class^="div-gpt-ad"]:not([style^="width: 1px; height: 1px; position: absolute; left: -10000px; top: -"]), :root a[href^="https://zirdough.net/"], :root [class^="tile-picker__CitrusBannerContainer-sc-"], :root a[href^="https://go.xxxiijmp.com"], :root .ad-link:not(.adsbox), :root a[href^="https://go.xtbaffiliates.com/"], :root a[href^="https://go.xlviirdr.com"], :root div[class$="-adlabel"], :root a[href^="https://go.xlviiirdr.com"], :root a[href^="https://go.xlivrdr.com"], :root a[href^="https://ismlks.com/"], :root .flex a[href^="https://tt.culinar9sync.com/"], :root [href^="https://www.mypillow.com/"] > img, :root a[href^="https://go.xlirdr.com"], :root [data-css-class="dfp-inarticle"], :root a[href^="https://go.tmrjmp.com"], :root a[href^="https://go.markets.com/visit/?bta="], :root a[href^="https://billing.purevpn.com/aff.php"] > img, :root a[href^="https://go.hpyrdr.com/"], :root [data-lnguri^="https://s3.amazonaws.com"], :root a[href^="https://lijavaxa.com/"], :root a[href^="https://go.goaserv.com/"], :root a[href^="https://go.etoro.com/"] > img, :root a[href^="https://go.dmzjmp.com"], :root a[href^="https://www.bang.com/?aff="], :root #mgb-container > #mgb, :root a[href^="https://go.admjmp.com"], :root a[href^="https://get.surfshark.net/aff_c?"][href*="&aff_id="] > img, :root a[href^="https://datewhisper.life/"], :root a[href^="https://click.linksynergy.com/fs-bin/"] > img, :root a[href^="https://get-link.xyz/"], :root a[href^="https://www.mrskin.com/account/"], :root a[id][href="https://hamrocsit.com"][rel^="noopener noreferrer"], :root a[href^="https://www.adskeeper.com"], :root #vidcloud-player > #overlay-container, :root a[data-redirect^="https://paid.outbrain.com/network/redir?"], :root [href^="https://clicks.affstrack.com/"] > img, :root a[href^="https://engine.phn.doublepimp.com/"], :root a[href^="https://dl-protect.net/"], :root a[href*=".foxqck.com/"], :root a[href^="https://ctosrd.com/"], :root a[href^="https://clixtrac.com/"], :root a[href^="https://clicks.pipaffiliates.com/"], :root #ad_footer:not([style^="position: absolute; left: -5000px"]), :root app-advertisement, :root a[href^="https://getmatchedlocally.com/"], :root a[href^="https://clickins.slixa.com/"], :root a[href^="https://combodef.com/"], :root a[href^="https://click.hoolig.app/"], :root a[href^="https://track.totalav.com/"], :root a[href^="https://ctrdwm.com/"], :root img[src^="https://images.purevpnaffiliates.com"], :root a[href^="https://porntubemate.com/"], :root a[href^="https://clickadilla.com/"], :root a[href^="https://click.dtiserv2.com/"], :root a[href^="https://www.adxsrve.com/"], :root a[href^="https://click.Ggpickaff.com/"], :root a[href^="https://go.awdeliverynet.com/"], :root a[href^="https://go.xlvirdr.com"], :root a[href^="https://cam4com.go2cloud.org/"], :root a[onclick^="window.location.replace('https://random-affiliate.atimaze.com/"], :root a[href^="https://bongacams2.com/track?"], :root a[href^="https://t.ajrkm1.com/"], :root #main-content a[href^="https://hub.buzzaffiliates.com/"], :root a[href^="https://bongacams10.com/track?"], :root [href*="passtechusa.com"], :root a[href^="https://bngpt.com/"], :root a[href^="//hoodingluster.com/"], :root a[href^="https://black77854.com/"], :root a[href^="https://rixofa.com/"], :root a[href^="https://best-experience-cool.com/"], :root [data-taboola-options], :root a[href^="https://believessway.com/"], :root a[href^="https://Click.ggpickaff.com/"], :root a[href^="https://banners.livepartners.com/"], :root a[href^="http://revolvemockerycopper.com/"], :root a[href^="https://awptjmp.com/"], :root a[href^="https://join.sexworld3d.com/track/"], :root a[href^="https://track.cam4tracking.com/"], :root a[href^="https://aweptjmp.com/"], :root a[href^="https://ausoafab.net/"], :root #tabVideo > .rmedia, :root a[href^="https://aj1070.online/"], :root a[href^="https://ads.planetwin365affiliate.com/"], :root a[href^="https://ads.leovegas.com/"], :root a[href^="https://a.medfoodhome.com/"], :root .nya-slot[style], :root a[href^="https://a.bestcontentweb.top/"], :root a[href^="https://adultfriendfinder.com/go/"], :root a[href^="https://a.bestcontentoperation.top/"], :root a[href^="https://a2.adform.net/"], :root a[href^="https://a.candyai.love/"], :root .banner-img > .pbl, :root [data-m-ad-id], :root a[href^="https://a-ads.com/"], :root [data-testid^="section-AdRowBillboard"], :root .ad-placeholder:not(#filter_ads_by_classname):not(#detect_ad_empire):not(#detect):not(.adsbox), :root broadstreet-zone-container, :root a[href^="https://ak.psaltauw.net/"], :root a[href^="https://1winpb.com/"], :root [href^="https://wsup.ai/"], :root a[href^="https://123-stream.org/"], :root a[href^="https://in.rabbtrk.com/"], :root a[href^="http://www.h4trck.com/"], :root [href^="https://a.acebet.com/api/click?"], :root #video_player ~ div[id] div[style^="position:fixed;inset:0px;z-index:"], :root a[href^="http://www.friendlyduck.com/AF_"], :root .btn-primary[onclick="showVerification()"], :root a[href^="http://partners.etoro.com/"], :root [href="https://chaturbate.jjgirls.com/"] > img, :root body div#notificationPopup.notificationPopupBlock, :root a[href^="http://cam4com.go2cloud.org/aff_c?"], :root a[href^="https://ads.betfair.com/redirect.aspx?"], :root #leader_ad:not(:empty), :root amp-ad-custom, :root [href^="http://referrer.website/"], :root a[href^="http://trk.globwo.online/"], :root .home a[href^="https://s.zline0.com/"], :root a[href^="https://prf.hn/click/"][href*="/creativeref:"] > img, :root a[href*="&maxads="], :root a[href^="https://1betandgonow.com/"], :root a[href^="http://www.adultempire.com/unlimited/promo?"][href*="&partner_id="], :root a-ad, :root a[href^="https://offhandpump.com/"], :root a[href^="http://stickingrepute.com/"], :root #slashboxes > .deals-rail, :root [href^="http://mypillow.com/"] > img, :root a[href^="http://bongacams.com/track?"], :root .fp-ui > a[href][target="_blank"][style^="position: absolute; inset: 0px;"], :root a[href^="//startgaming.net/tienda/" i], :root a[href^="https://a.medfoodsafety.com/"], :root a[href^="//go.eabids.com/"], :root a[href^=" https://www.friendlyduck.com/AF_"], :root [data-cl-spot-id], :root a[href*="/jump/next.php?r="], :root a[href^="https://chaturbate.com/in/?"], :root div[style^="z-index: 999999; background-image: url(\"data:image/gif;base64,"][style$="position: absolute;"], :root [href^="https://affiliate.fastcomet.com/"] > img, :root #banner728x90:not([style^="position: absolute; left: -5000px"]), :root div[id^="lazyad-"], :root a[href^="http://com-1.pro/"], :root [href^="https://www.profitablegatecpm.com/"], :root a[href*=".cfm?domain="][href*="&fp="], :root #vstr ~ #overlay, :root [id^="section-ad-banner"], :root a[href^="https://go.bushheel.com/"], :root a[href^="https://ctjdwm.com/"], :root body > div.mw[role="main"] > .mc, :root a[href^="https://camfapr.com/landing/click/"], :root div[data-ad-wrapper], :root .gnt_em_vp_c[data-g-s="vp_dk"], :root [href="//sexcams.plus/"], :root a[href*="/go.php?a_aid="], :root [id^="google_ads_iframe_"], :root [id^="ad_slider"], :root html#html[sti][vic][lang] > body#allbody, :root [href^="https://www.onclickperformance.com/"], :root a[href^="https://www.goldenfrog.com/vyprvpn?offer_id="][href*="&aff_id="], :root a[href^="https://wmctjd.com/"], :root a[href*="//jjgirls.com/sex/Chaturbate"], :root [id^="ad-wrap-"], :root a[href^="http://sarcasmadvisor.com/"], :root .ad-slot:not(.adsbox):not(.adsbygoogle), :root [href^="https://www.restoro.com/"], :root [href^="https://www.targetingpartner.com/"], :root .close-btn2[onclick="closeAd2()"], :root a[href^="https://join.virtuallust3d.com/"], :root .section-subheader > .section-hotel-prices-header, :root [href^="https://www.hostg.xyz/"] > img, :root a[href^="http://adultfriendfinder.com/go/"], :root a[href^="https://fastestvpn.com/lifetime-special-deal?a_aid="], :root a[href^="https://tour.mrskin.com/"], :root a[href^="https://s.zlink3.com/"], :root a[href^="http://sneakyadministration.com/"], :root .wrapper a[rel~="sponsored"][href^="https://"][href*=".com/"][href*="?key="], :root [href^="https://www.brighteonstore.com/products/"] img, :root citrus-ad-wrapper, :root a[href^="https://go.grinsbest.com/"], :root [href^="https://www.avantlink.com/click.php"] img, :root html.canvas > body.wp-singular + div[popover="manual"], :root #app a[href^="https://s.smartfloralab.com/"], :root a[href^="https://t.acam.link/"], :root a[href^="https://go.strpjmp.com/"], :root [href^="https://url.totaladblock.com/"], :root div[id^="ad-position-"], :root a[href^="https://www.toprevenuegate.com/"], :root a[href^="https://bc.game/"], :root a[href^="https://bngprm.com/"], :root [href^="https://shiftnetwork.infusionsoft.com/go/"] > img, :root a[href^="https://trk.softonixs.xyz/"], :root [href^="https://wct.link/click?"], :root [href^="//look.utndln.com/offer"], :root div[data-adunit], :root app-large-ad, :root [href^="https://turtlebids.irauctions.com/"] img, :root a[href^="https://iqbroker.com/"][href*="?aff="], :root .p-post-ad:not(html):not(body), :root #vplayer ~ img[id][onclick], :root [href^="https://rpwmct.com/"], :root a[href^="https://go.cmtaffiliates.com/"], :root [href^="https://mylead.global/stl/"] > img, :root [data-testid="adBanner-wrapper"], :root [href^="https://optimizedelite.com/"] > img, :root body > .main-wrapper > .main-content > .intro > #checkbox-window, :root [data-uri^="https://s3.amazonaws.com"], :root [href^="https://mypatriotsupply.com/"] > img, :root a[href^="https://go.rmishe.com/"], :root [href^="https://ilovemyfreedoms.com/landing-"], :root a[href^="https://go.xxxijmp.com"], :root [href^="https://istlnkcl.com/"], :root a[href^="https://go.nordvpn.net/aff"] > img, :root #tongkatlol ~ script[src^="/shrinke/js/"] ~ .main-content-box + .content-box > div[id][style^="position: fixed; display: block; width: 100%;"], :root .\[\&_\.gdprAdTransparencyCogWheelButton\]\:\!pjra-z-\[5\], :root [href^="http://clicks.totemcash.com/"], :root a[href^="https://ad.zanox.com/ppc/"] > img, :root [class~="mailpoet_form_popup_overlay"], :root a[href^="https://www.brazzersnetwork.com/landing/"], :root a[href^="https://explore-site.com/"], :root .AdBody:not(body), :root [href^="https://glersakr.com/"], :root a[href^="https://tm-offers.gamingadult.com/"], :root [href^="https://charmingdatings.life/"], :root [data-id^="div-gpt-ad"], :root a[href^="https://tracker.loropartners.com/"], :root [href^="https://awbbjmp.com/"], :root .post-template-default a[href^="https://www.ourdreamersai13.com/"], :root [href^="http://www.mypillow.com/"] > img, :root a[href^="https://join.virtualtaboo.com/track/"], :root [id^="ad_sky"], :root [name^="google_ads_iframe"], :root [href^="https://go.xlrdr.com"], :root [href*="uselnk.com/"], :root a[href^="https://s.cant3am.com/"], :root .nav-item[href^="https://candyai.gg/"], :root [data-testid^="taboola-"], :root #teaser3[style^="width: 100%;height:0;text-align: center;display: scroll;position:fixed;"], :root a[href*=".adglare.net/"], :root a[href^="https://track.1234sd123.com/"], :root zeus-ad, :root [data-testid="prism-ad-wrapper"], :root [href^="https://antiagingbed.com/discount/"] > img, :root a[href*=".adsrv.eacdn.com/"], :root #teaser1[style^="width:autopx;"], :root [href^="https://www.cloudways.com/en/?id"], :root #modal[doskip][prclck], :root a[href^="https://helmethomicidal.com/"], :root iframe.lazyloaded[data-src^="https://rcm-fe.amazon-adsystem.com/"], :root [data-shutterstock-state], :root sellwild-widget, :root a[href^="https://bodelen.com/"], :root a[href*=".g2afse.com/"], :root a[href^="https://go.hpyjmp.com"], :root iframe[scrolling="no"][sandbox*="allow-popups allow-modals"][style^="width: 100%; height: 100%; border: none;"], :root [href^="https://mystore.com/"] > img, :root html[lang] > body.startnew > div#sections > section#section_uname, :root span[data-ez-ph-id], :root [href^="https://track.aftrk1.com/"], :root html[lang] > body:not([style]) > div.captchaBody, :root #adheader:not([style^="position: absolute; left: -5000px"]), :root div[id^="adngin-"], :root [data-rc-widget], :root a[href^="https://stellarcashflow.net/trck/"], :root [data-mobile-ad-id], :root [href^="https://join.playboyplus.com/track/"], :root html > #bw-cf-root, :root [href^="https://go.smljmp.com/"], :root a[href^="https://gamingadlt.com/?offer="], :root a[href^="https://go.bbrdbr.com"], :root a[href^="https://fc.lc/ref/"], :root body.user-clicked[style="cursor: auto;"] > #root > .app-container, :root a[href^="https://pb-imc.com/"], :root a[href^="https://www8.smartadserver.com/"], :root topadblock, :root a[href^="//s.zlinkd.com/"], :root a[href^="https://adclick.g.doubleclick.net/"], :root [data-freestar-ad][id], :root body > .cf-page-wrap, :root [data-dynamic-ads], :root [data-desktop-ad-id], :root body > #rcOverlay > #rcCard, :root [data-d-ad-id], :root [href^="https://track.wg-aff.com/click"], :root a[href^="https://go.rmhfrtnd.com"], :root [data-asg-ins], :root [data-block-type="ad"], :root [onclick*="content.ad/"], :root [href^="https://go.rdrjmp.com/"], :root a[href^="https://snowdayonline.xyz/"], :root a[href^="https://join.dreamsexworld.com/"], :root a[href^="http://join.brokestraightboys.com/track/"], :root div[id^="div-ads-"], :root [href^="https://rapidgator.net/article/premium/ref/"], :root a[href^="https://track.aftrk3.com/"], :root [href^="https://join3.bannedsextapes.com"], :root [href^="https://join.girlsoutwest.com/"], :root html > body.hold-transition.theme-primary.bg-img[style^="background-image"][style*="wallpaperaccess.com"][style*="background-repeat"][style*="background-size"], :root AMP-AD, :root [data-ad-cls], :root .ad-box:not(#ad-banner):not(:empty), :root body > .wrapper > .card-box > #step-1, :root [data-ez-name], :root a[style="width:100%;height:100%;z-index:10000000000000000;position:absolute;top:0;left:0;"], :root .ob_container .item-container-obpd, :root #ads_top:not(a), :root a[href^="https://go.mnaspm.com/"], :root a[href^="https://service.bv-aff-trx.com/"], :root .ad_slot:not(.text-ad), :root #st-ami + div[id][class*=" "], :root a[href^="https://6-partner.com/"], :root [class^="s2nPlayer"], :root a[href^="https://traffdaq.com/"], :root [data-testid="ad_testID"], :root [href^="https://ad.admitad.com/"], :root [href^="https://mypillow.com/"] > img, :root [data-testid="commercial-label-taboola"], :root a[href^="http://tc.tradetracker.net/"] > img, :root [class^="amp-ad-"], :root .ad_unit:not(.text-ad, .adsbox), :root [href="https://clickaine.com"], :root #playerOverlay[style="position:absolute; z-index:3"], :root a[href^="https://www.liquidfire.mobi/"], :root .grid > .container > #aside-promotion, :root DFP-AD, :root #hero + div.marquee-wrap + section#games + section#features + #download, :root #ads-banner:not([style^="position: absolute; left: -5000px"]), :root AD-SLOT, :root a[href^="https://www.googleadservices.com/pagead/aclk?"] > img, :root body > .security-container[style="opacity: 1; transform: translateY(0px);"], :root a[href^="https://a.bestcontentfood.top/"], :root #kt_player > a[target="_blank"], :root [href^="https://zone.gotrackier.com/"], :root .ad-area:not(.text-ad), :root a[href^="https://ab.advertiserurl.com/aff/"], :root #adSpecial:not(:empty), :root a[data-oburl^="https://paid.outbrain.com/network/redir?"], :root .sidebar-ad:not(.adsbygoogle), :root a[href^="https://s.zlinkn.com/"], :root a[href^="https://go.xxxvjmp.com/"], :root .ads_container:not(.text-ad), :root [class^="adDisplay-module"], :root a[href^="https://t.ajrkm3.com/"], :root in-page-message[doskip], :root [href^="https://aads.com/campaigns/"], :root a[href^="https://juicyads.in/"], :root #ad_728:not([style^="position: absolute; left: -5000px"]), :root div[id^="apn_native_ad_slot_"], :root .adhesion:not(body), :root body > div.captcha-container > div.captcha-card, :root ad-shield-ads, :root a[href^="https://hot-growngames.life/"], :root .ad_box:not(.text-ad), :root [href^="https://wap4dollar.com/ad/nonadult/serve.php"], :root [href="https://jdrucker.com/gold"] > img, :root .fp-player > div[style="position: absolute; inset: 0px; overflow: hidden; z-index: 160; background: transparent; display: block;"], :root .ad-wrap:not(#google_ads_iframe_checktag), :root a[href^="https://www.friendlyduck.com/AF_"], :root html[lang="tr"] #aa-wp + .fixed-footer .footer-ad-container, :root [href^="https://ad1.adfarm1.adition.com/"], :root #teaser3[style^="width:autopx;"], :root a[href^="https://gml-grp.com/"], :root a[href^="https://activate-game.com/"], :root .ob_dual_right > .ob_ads_header ~ .odb_div, :root a[href^="https://wittered-mainging.com/"], :root div[id][style^="position: fixed; inset: 0px; z-index: 2147483647; background: black"][style*="opacity: 0.01"], :root #teaser3[style="width: 100%;text-align: center;display: scroll;position:fixed;bottom: 0;margin: 0 auto;z-index: 103;"], :root html[lang="tr"] > body.has-footer-ad.has-pageskin-desktop a.pageskin-click-left, :root [data-revive-zoneid], :root a[href^="https://go.skinstrip.net"][href*="?campaignId="], :root figure.movie-detail-banner div[style="position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; z-index: 999; cursor: pointer;"], :root #teaser2[style^="width:autopx;"], :root a[href^="https://losingoldfry.com/"], :root #player div[style$="cursor: pointer; position: absolute; width: 100%; height: 100%; padding: 1rem; z-index: 2147483647;"], :root div[style="position: fixed; inset: 0px; z-index: 2147483647; pointer-events: auto;"], :root .scroll-fixable.rail-right > .deals-rail, :root div[id^="adrotate_widgets-"], :root .Ad-Container:not(.adsbygoogle) { display: none !important; }</style></head>
+<body class="reveal-viewport" style="--slide-width: 1100px; --slide-height: 700px; --slide-scale: 0.5962285714285714;">
+<div class="reveal slide focused has-vertical-slides has-horizontal-slides ready" role="application" data-transition-speed="fast" data-background-transition="fade">
+<div class="slides" style="width: 1100px; height: 700px; inset: 50% auto auto 50%; transform: translate(-50%, -50%) scale(0.596229);">
+
+<!-- ============================================================ -->
+<!-- NASLOVNI SLAJD -->
+<!-- ============================================================ -->
+<section class="present" style="display: block;">
+  <div class="naslov-slide" style="padding:40px 30px; text-align:center">
+    <h1 style="color:white;font-size:1.1em;margin:16px 0 10px">
+      Uvod u analizu podataka
+    </h1>
+    <h2 style="color:#d0e8ff;font-size:0.75em;border:none;font-weight:normal;margin-bottom:24px">
+      Auditorne vježbe 8
+    </h2>
+    <div style="background:rgba(255,255,255,0.15);border-radius:8px;padding:16px;margin:16px 0">
+      <p style="color:white;font-size:0.65em;margin:0;font-weight:bold">
+        Pandas Murder Mystery
+      </p>
+      <p style="color:#b0d4f1;font-size:0.5em;margin:6px 0 0">
+        Ko je ubio Dr. Eminu Softić?
+      </p>
+      <p style="color:#90c4e8;font-size:0.4em;margin:8px 0 0">
+        Pandas IV — Spajanje podataka s merge()
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- PODSJETNIK -->
+<!-- ============================================================ -->
+<section class="future" style="display: block;" hidden="" aria-hidden="true">
+  <h2>Podsjetnik — šta smo naučili prošle sedmice?</h2>
+  <div class="cols">
+    <div class="col">
+      <p style="font-size:0.55em;color:#555;font-weight:bold;margin-bottom:8px">
+        Sedmica 7 — Finansijske prevare
+      </p>
+      <ul>
+        <li><code>dropna()</code> — uklanjanje NaN redova</li>
+        <li><code>fillna()</code> — popunjavanje NaN</li>
+        <li><code>replace()</code> — zamjena vrijednosti</li>
+        <li><code>map()</code> — transformacija rječnikom</li>
+        <li><code>duplicated()</code> — pronalaženje duplikata</li>
+        <li><code>drop_duplicates()</code></li>
+      </ul>
+    </div>
+    <div class="col">
+      <p style="font-size:0.55em;color:var(--ipit-accent);font-weight:bold;margin-bottom:8px">
+        Sedmica 8 — NOVO
+      </p>
+      <ul>
+        <li><code>merge(on="kol")</code> — spajanje tabela</li>
+        <li><code>merge(left_on, right_on)</code></li>
+        <li><code>merge(how="left")</code></li>
+        <li>Rad s <strong>više</strong> dataseta</li>
+        <li>Kombinovanje svih dosadašnjih vještina</li>
+      </ul>
+    </div>
+  </div>
+  <div class="lekcija">
+    <strong>Danas:</strong> Sve dosadašnje znanje + <code>merge()</code> = rješavamo zločin!
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SCENARIO -->
+<!-- ============================================================ -->
+<section class="future" style="display: block;" hidden="" aria-hidden="true">
+  <h2>Današnji scenario — Murder Mystery!</h2>
+  <p style="font-size:0.65em;text-align:left">
+    Dr. <strong>Emina Softić</strong>, istraživačica u tuzlanskom Tech Hubu,
+    pronađena je <strong>mrtva</strong> u svojoj kancelariji 15. marta 2026.
+  </p>
+  <div class="upozorenje">
+    <strong>Vaš zadatak:</strong> Koristeći 6 CSV fajlova s dokazima, utvrdite
+    <strong>ko je počinilac</strong> i <strong>koji je motiv</strong>.<br><br>
+    <strong>Pravilo:</strong> Svaki zaključak MORATE potkrijepiti <strong>pandas kodom</strong>!
+  </div>
+  <div class="lekcija">
+    <strong>Novi koncept:</strong> <code>merge()</code> — spajanje tabela po zajedničkoj koloni.
+    Bez ovog alata nećete moći povezati dokaze iz različitih fajlova!
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- DATASETI -->
+<!-- ============================================================ -->
+<section class="future" style="display: none;" hidden="" aria-hidden="true">
+  <h2>Dataseti — vaši dokazi</h2>
+  <table>
+    <tbody><tr><th>Fajl</th><th>Zapisa</th><th>Opis</th></tr>
+    <tr><td><code>policijski_izvjestaj.csv</code></td><td>25</td><td>Policijski izvještaji za 10-16. mart</td></tr>
+    <tr><td><code>osumnjiceni.csv</code></td><td>20</td><td>Profili svih osumnjičenih osoba</td></tr>
+    <tr><td><code>pristupne_kartice.csv</code></td><td>181</td><td>Evidencija pristupnih kartica — ulazi/izlazi</td></tr>
+    <tr><td><code>izjave_svjedoka.csv</code></td><td>35</td><td>Izjave svjedoka</td></tr>
+    <tr><td><code>telefonski_zapisi.csv</code></td><td>173</td><td>Zapisi telefonskih poziva i SMS poruka</td></tr>
+    <tr><td><code>finansijski_zapisi.csv</code></td><td>251</td><td>Finansijski zapisi — plate, krediti, osiguranje</td></tr>
+  </tbody></table>
+  <div class="upozorenje">
+    <strong>685 zapisa ukupno</strong> — nemoguće ručno pregledati!
+    Morate koristiti pandas za filtriranje, spajanje i analizu.
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ZAŠTO MERGE -->
+<!-- ============================================================ -->
+<section class="future" style="display: none;" hidden="" aria-hidden="true">
+  <h2>Zašto nam treba merge()?</h2>
+  <p style="font-size:0.62em;text-align:left">
+    Do sada smo radili s <strong>jednim</strong> DataFrame-om.
+    Ali u stvarnosti podaci su u <strong>više tabela</strong>.
+  </p>
+  <pre class="code-wrapper"><code class="language-python hljs"><span class="hljs-comment"># BEZ merge — ručno tražimo telefon:</span>
+emir_telefon = <span class="hljs-string">"061222333"</span>  <span class="hljs-comment"># morali smo sami pogledati</span>
+pozivi = tel[tel[<span class="hljs-string">"telefon_pozivatelja"</span>] == emir_telefon]
+
+<span class="hljs-comment"># SA merge — automatski:</span>
+spojeno = tel.merge(osumnjiceni,
+                    left_on=<span class="hljs-string">"telefon_pozivatelja"</span>,
+                    right_on=<span class="hljs-string">"telefon"</span>)
+<span class="hljs-comment"># Sada vidimo IME pored svakog poziva!</span>
+</code></pre>
+  <div class="lekcija">
+    <strong>Zamislite merge() kao VLOOKUP u Excelu</strong> — ali mnogo moćniji!
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- KAKO MERGE RADI -->
+<!-- ============================================================ -->
+<section hidden="" aria-hidden="true" class="future" style="display: none;">
+  <h2>Kako merge() radi?</h2>
+  <pre class="code-wrapper"><code class="language-python hljs"><span class="hljs-comment"># Kad obje tabele imaju kolonu ISTOG imena:</span>
+rezultat = tabela1.merge(tabela2, on=<span class="hljs-string">"zajednicka_kolona"</span>)
+
+<span class="hljs-comment"># Kad se kolone RAZLIČITO zovu:</span>
+rezultat = tabela1.merge(tabela2,
+                         left_on=<span class="hljs-string">"kolona_u_tabeli1"</span>,
+                         right_on=<span class="hljs-string">"kolona_u_tabeli2"</span>)
+</code></pre>
+  <table>
+    <tbody><tr><th>Parametar</th><th>Šta radi</th><th>Kada koristiti</th></tr>
+    <tr><td><code>on="kol"</code></td><td>Spaja po koloni istog imena</td><td><code>on="ime_prezime"</code></td></tr>
+    <tr><td><code>left_on / right_on</code></td><td>Kolone se različito zovu</td><td>Telefon ↔ pozivatelj</td></tr>
+    <tr><td><code>how="inner"</code></td><td>Samo podudaranja (default)</td><td>Samo osumnjičeni u zgradi</td></tr>
+    <tr><td><code>how="left"</code></td><td>Svi iz lijeve + podudaranja</td><td>Svi pozivi, i nepoznati</td></tr>
+  </tbody></table>
+</section>
+
+<!-- ============================================================ -->
+<!-- MERGE DEMO -->
+<!-- ============================================================ -->
+<section hidden="" aria-hidden="true" class="future" style="display: none;">
+  <h2>Primjer — merge() u akciji</h2>
+  <pre class="code-wrapper"><code class="language-python hljs">studenti = pd.DataFrame({
+    <span class="hljs-string">"ime"</span>: [<span class="hljs-string">"Ana"</span>, <span class="hljs-string">"Emir"</span>, <span class="hljs-string">"Maja"</span>],
+    <span class="hljs-string">"ocjena"</span>: [<span class="hljs-number">9</span>, <span class="hljs-number">7</span>, <span class="hljs-number">10</span>]
+})
+gradovi = pd.DataFrame({
+    <span class="hljs-string">"ime"</span>: [<span class="hljs-string">"Ana"</span>, <span class="hljs-string">"Emir"</span>, <span class="hljs-string">"Maja"</span>],
+    <span class="hljs-string">"grad"</span>: [<span class="hljs-string">"Tuzla"</span>, <span class="hljs-string">"Sarajevo"</span>, <span class="hljs-string">"Mostar"</span>]
+})
+
+spojeno = studenti.merge(gradovi, on=<span class="hljs-string">"ime"</span>)
+<span class="hljs-built_in">print</span>(spojeno)
+</code></pre>
+  <pre class="code-wrapper"><code class="language-python hljs">    ime  ocjena      grad
+<span class="hljs-number">0</span>   Ana       <span class="hljs-number">9</span>     Tuzla
+<span class="hljs-number">1</span>  Emir       <span class="hljs-number">7</span>  Sarajevo
+<span class="hljs-number">2</span>  Maja      <span class="hljs-number">10</span>    Mostar
+</code></pre>
+  <div class="lekcija">
+    <strong>Jedna linija koda</strong> — a dobili smo kompletnu tabelu iz dva izvora!
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- DIVIDER DIO 1 -->
+<!-- ============================================================ -->
+<section hidden="" aria-hidden="true" class="future" style="display: none;">
+  <div class="divider" style="padding:60px 40px;border-radius:10px;text-align:center">
+    <h2 style="font-size:1em;border:none;color:white">DIO 1 — Demonstracija</h2>
+    <p style="font-size:0.6em;color:#cde">Istraga počinje: učitavanje i prvi merge()</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- KORAK 0 -->
+<!-- ============================================================ -->
+<section hidden="" aria-hidden="true" class="future" style="display: none;">
+  <h2>Korak 0 — Učitajmo sve dokaze</h2>
+  <pre class="code-wrapper"><code class="language-python hljs"><span class="hljs-keyword">import</span> pandas <span class="hljs-keyword">as</span> pd
+
+izvjestaj = pd.read_csv(<span class="hljs-string">"policijski_izvjestaj.csv"</span>)
+osumnjiceni = pd.read_csv(<span class="hljs-string">"osumnjiceni.csv"</span>)
+kartice = pd.read_csv(<span class="hljs-string">"pristupne_kartice.csv"</span>)
+svjedoci = pd.read_csv(<span class="hljs-string">"izjave_svjedoka.csv"</span>)
+telefoni = pd.read_csv(<span class="hljs-string">"telefonski_zapisi.csv"</span>)
+finansije = pd.read_csv(<span class="hljs-string">"finansijski_zapisi.csv"</span>)
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f"Osumnjičenih: <span class="hljs-subst">{<span class="hljs-built_in">len</span>(osumnjiceni)}</span>"</span>)          <span class="hljs-comment"># 20</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f"Pristupnih zapisa: <span class="hljs-subst">{<span class="hljs-built_in">len</span>(kartice)}</span>"</span>)          <span class="hljs-comment"># 181</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f"Telefonskih zapisa: <span class="hljs-subst">{<span class="hljs-built_in">len</span>(telefoni)}</span>"</span>)        <span class="hljs-comment"># 173</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f"Finansijskih zapisa: <span class="hljs-subst">{<span class="hljs-built_in">len</span>(finansije)}</span>"</span>)      <span class="hljs-comment"># 251</span>
+</code></pre>
+  <div class="upozorenje">
+    <strong>20 osumnjičenih, 685 zapisa u dokazima.</strong>
+    Bez pandas-a ne možemo ništa zaključiti!
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- KORAK 1 -->
+<!-- ============================================================ -->
+<section hidden="" aria-hidden="true" class="future" style="display: none;">
+  <h2>Korak 1 — Šta se desilo?</h2>
+  <pre class="code-wrapper"><code class="language-python hljs">ubistvo = izvjestaj[izvjestaj[<span class="hljs-string">"tip"</span>] == <span class="hljs-string">"ubistvo"</span>]
+<span class="hljs-built_in">print</span>(ubistvo[[<span class="hljs-string">"datum"</span>, <span class="hljs-string">"vrijeme"</span>, <span class="hljs-string">"lokacija"</span>, <span class="hljs-string">"opis"</span>]].to_string(index=<span class="hljs-literal">False</span>))
+</code></pre>
+  <div class="fragment" data-fragment-index="0">
+    <div class="dokaz">
+      <strong>Činjenice o zločinu:</strong><br>
+      Lokacija: <strong>Tech Hub — Kancelarija 301</strong><br>
+      Datum: <strong>15. mart 2026</strong><br>
+      Procijenjeno vrijeme smrti: <strong>19:30 — 20:30</strong><br>
+      Uzrok: <strong>Trovanje</strong> (šolja kafe s nepoznatom supstancom)
+    </div>
+  </div>
+  <p class="fragment" style="font-size:0.62em;text-align:left;margin-top:12px" data-fragment-index="1">
+    <strong>Sljedeće pitanje:</strong> Ko od 20 osumnjičenih je bio u Tech Hubu te večeri?
+  </p>
+</section>
+
+<!-- ============================================================ -->
+<!-- KORAK 2a -->
+<!-- ============================================================ -->
+<section hidden="" aria-hidden="true" class="future" style="display: none;">
+  <h2>Korak 2a — Ko je bio u zgradi? <span class="zadatak-badge">merge()</span></h2>
+  <pre class="code-wrapper"><code class="language-python hljs"><span class="hljs-comment"># Filtriramo kartice: samo Tech Hub, 15. mart</span>
+tech_hub_15 = kartice[(kartice[<span class="hljs-string">"zgrada"</span>] == <span class="hljs-string">"Tech Hub"</span>) &amp;
+                       (kartice[<span class="hljs-string">"datum"</span>] == <span class="hljs-string">"2026-03-15"</span>)]
+
+<span class="hljs-comment"># MERGE: spajamo s listom osumnjičenih</span>
+u_zgradi = tech_hub_15.merge(osumnjiceni, on=<span class="hljs-string">"ime_prezime"</span>)
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f"Ukupno ulazaka: <span class="hljs-subst">{<span class="hljs-built_in">len</span>(tech_hub_15)}</span>"</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f"Od toga osumnjičeni: <span class="hljs-subst">{<span class="hljs-built_in">len</span>(u_zgradi)}</span>"</span>)
+<span class="hljs-built_in">print</span>(u_zgradi[[<span class="hljs-string">"ime_prezime"</span>, <span class="hljs-string">"vrijeme_ulaza"</span>,
+                 <span class="hljs-string">"vrijeme_izlaza"</span>, <span class="hljs-string">"veza_sa_zrtvom"</span>]].to_string(index=<span class="hljs-literal">False</span>))
+</code></pre>
+  <div class="fragment" data-fragment-index="0">
+    <div class="dokaz">
+      <strong>merge() je automatski spojio imena iz kartica s profilima osumnjičenih!</strong><br>
+      10 od 20 osumnjičenih je bilo u Tech Hubu 15. marta (uklj. jutarnje posjete).<br>
+      Ostalih 10 — <strong>eliminisano</strong> (nikad nisu ni ušli u zgradu).
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- KORAK 2b -->
+<!-- ============================================================ -->
+<section hidden="" aria-hidden="true" class="future" style="display: none;">
+  <h2>Korak 2b — Šta još možemo saznati iz merge-a?</h2>
+  <pre class="code-wrapper"><code class="language-python hljs"><span class="hljs-comment"># Ko je NAJČEŠĆE dolazio u Tech Hub te sedmice?</span>
+tech_hub_sve = kartice[kartice[<span class="hljs-string">"zgrada"</span>] == <span class="hljs-string">"Tech Hub"</span>]
+sve = tech_hub_sve.merge(osumnjiceni, on=<span class="hljs-string">"ime_prezime"</span>)
+<span class="hljs-built_in">print</span>(sve.groupby(<span class="hljs-string">"ime_prezime"</span>)[<span class="hljs-string">"datum"</span>].nunique()
+      .sort_values(ascending=<span class="hljs-literal">False</span>).to_string())
+
+<span class="hljs-comment"># Koliko ulazaka ima svaki osumnjičeni 15. marta?</span>
+<span class="hljs-built_in">print</span>(u_zgradi[<span class="hljs-string">"ime_prezime"</span>].value_counts().to_string())
+</code></pre>
+  <div class="fragment" data-fragment-index="0">
+    <div class="lekcija">
+      <strong>Nakon merge-a</strong> imamo sve alate za analizu:<br>
+      <code>value_counts()</code> — ko se pojavljuje najčešće?<br>
+      <code>groupby().nunique()</code> — koliko različitih dana je neko dolazio?<br><br>
+      Neki osumnjičeni su bili u Tech Hubu <strong>skoro svaki dan</strong>,
+      drugi su došli <strong>samo jednom</strong>. To su tragovi!
+    </div>
+  </div>
+  <p class="fragment" style="font-size:0.65em;text-align:left;margin-top:10px" data-fragment-index="1">
+    <strong>Sada trebate sami utvrditi: ko je bio u zgradi TOKOM ubistva (19:30-20:30)?</strong>
+  </p>
+</section>
+
+<!-- ============================================================ -->
+<!-- ŠTA SMO NAUČILI U DEMO -->
+<!-- ============================================================ -->
+<section hidden="" aria-hidden="true" class="future" style="display: none;">
+  <h2>Šta smo naučili u demonstraciji?</h2>
+  <table>
+    <tbody><tr><th>Koncept</th><th>Kako smo ga koristili</th></tr>
+    <tr><td><code>pd.read_csv()</code></td><td>Učitali 6 fajlova s dokazima</td></tr>
+    <tr><td>Filtriranje <code>df[uslov]</code></td><td>Pronašli ubistvo, filtrirali Tech Hub + datum</td></tr>
+    <tr><td><strong><code>merge(on="ime_prezime")</code></strong></td><td>Spojili pristupne kartice s osumnjičenima</td></tr>
+    <tr><td><code>value_counts()</code></td><td>Koliko ulazaka po osumnjičenom</td></tr>
+    <tr><td><code>groupby().nunique()</code></td><td>Koliko različitih dana je neko dolazio</td></tr>
+  </tbody></table>
+  <div class="lekcija">
+    <strong>Sada je vaš red!</strong> U sljedećih 5 zadataka ćete korak po korak otkriti ubicu.
+    Svaki zadatak ima <span class="hint-badge">HINT</span> i
+    <span class="rjesenje-badge">RJEŠENJE</span> — pokušajte sami prije nego pogledate!
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- DIVIDER DIO 2 -->
+<!-- ============================================================ -->
+<section hidden="" aria-hidden="true" class="future" style="display: none;">
+  <div class="divider" style="padding:60px 40px;border-radius:10px;text-align:center">
+    <h2 style="font-size:1em;border:none;color:white">DIO 2 — Istraga</h2>
+    <p style="font-size:0.6em;color:#cde">Zadaci za samostalan rad (korak po korak)</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ZADATAK 1: KO JE BIO U TECH HUBU (vertikalni slajdovi) -->
+<!-- ============================================================ -->
+<section hidden="" aria-hidden="true" class="stack future" style="display: none;" data-previous-indexv="0">
+<section style="display: none;">
+  <h2>Zadatak 1 — Ko je bio u Tech Hubu? <span class="zadatak-badge">ZADATAK</span></h2>
+  <p style="font-size:0.62em;text-align:left">
+    Ponovite merge iz demonstracije, a zatim <strong>suzite krug osumnjičenih</strong>:
+  </p>
+  <ul>
+    <li>Učitajte <code>pristupne_kartice.csv</code> i <code>osumnjiceni.csv</code></li>
+    <li>Filtrirajte kartice za <strong>Tech Hub</strong> + datum <strong>2026-03-15</strong></li>
+    <li>Spojite s osumnjičenima koristeći <code>merge()</code></li>
+    <li>Ko je bio u zgradi <strong>tokom ubistva (19:30-20:30)</strong>?
+      <br>Hint: filtrirajte po <code>vrijeme_izlaza &gt; "19:30"</code> ili <code>isna()</code></li>
+  </ul>
+  <div class="upozorenje">
+    <strong>Pitanja:</strong><br>
+    1. Koliko osumnjičenih je bilo u Tech Hubu tog dana?<br>
+    2. Ko je bio u zgradi <strong>tokom ubistva</strong>? Ko je otišao ranije?<br>
+    3. Koji osumnjičeni uopće NIJE bio u Tech Hubu 15. marta?
+  </div>
+  <p style="font-size:0.5em;color:#999;margin-top:16px">⮟ Pritisnite dolje za hint</p>
+</section>
+<section class="future" aria-hidden="true" style="display: none;">
+  <h2>Zadatak 1 <span class="hint-badge">HINT</span></h2>
+  <pre class="code-wrapper"><code class="language-python hljs">kartice = pd.read_csv(<span class="hljs-string">"pristupne_kartice.csv"</span>)
+osumnjiceni = pd.read_csv(<span class="hljs-string">"osumnjiceni.csv"</span>)
+
+<span class="hljs-comment"># Filtriraj i merge</span>
+tech_hub = kartice[(kartice[<span class="hljs-string">"zgrada"</span>] == <span class="hljs-string">"Tech Hub"</span>) &amp;
+                    (kartice[<span class="hljs-string">"datum"</span>] == <span class="hljs-string">"2026-03-15"</span>)]
+spojeno = tech_hub.merge(osumnjiceni, on=<span class="hljs-string">"ime_prezime"</span>)
+<span class="hljs-built_in">print</span>(spojeno[[<span class="hljs-string">"ime_prezime"</span>, <span class="hljs-string">"vrijeme_ulaza"</span>, <span class="hljs-string">"vrijeme_izlaza"</span>,
+                <span class="hljs-string">"veza_sa_zrtvom"</span>]].to_string(index=<span class="hljs-literal">False</span>))
+
+<span class="hljs-comment"># Ko je bio u zgradi tokom ubistva (19:30-20:30)?</span>
+<span class="hljs-comment"># Uslov: izašli NAKON 19:30 ili NISU izašli (NaN)</span>
+tokom = spojeno[
+    (spojeno[<span class="hljs-string">"vrijeme_izlaza"</span>] &gt; <span class="hljs-string">"19:30"</span>) |
+    (spojeno[<span class="hljs-string">"vrijeme_izlaza"</span>].isna())
+]
+<span class="hljs-built_in">print</span>(tokom[[<span class="hljs-string">"ime_prezime"</span>, <span class="hljs-string">"vrijeme_ulaza"</span>,
+              <span class="hljs-string">"vrijeme_izlaza"</span>]].to_string(index=<span class="hljs-literal">False</span>))
+</code></pre>
+  <p style="font-size:0.5em;color:#999;margin-top:16px">⮟ Pritisnite dolje za rješenje</p>
+</section>
+<section class="future" aria-hidden="true" style="display: none;">
+  <h2>Zadatak 1 <span class="rjesenje-badge">RJEŠENJE</span></h2>
+  <ul>
+    <li><strong>15 ulazaka</strong> osumnjičenih u Tech Hub 15. marta (neki su dolazili dva puta)</li>
+    <li><strong>10 od 20 osumnjičenih</strong> je bilo u Tech Hubu — ostalih 10 eliminisano</li>
+  </ul>
+  <p style="font-size:0.6em;text-align:left;font-weight:bold;color:var(--ipit-blue);margin-top:8px">
+    Ko je bio u zgradi tokom ubistva (19:30-20:30)?
+  </p>
+  <table>
+    <tbody><tr><th>Ime</th><th>Ulaz</th><th>Izlaz</th><th>Status</th></tr>
+    <tr><td class="survive">Emir Begović</td><td>18:45</td><td>21:10</td><td class="survive">U zgradi tokom ubistva</td></tr>
+    <tr><td class="survive">Dino Delić</td><td>06:00</td><td>22:00</td><td class="survive">U zgradi tokom ubistva</td></tr>
+    <tr><td class="eliminate">Lejla Hasanović</td><td>17:30</td><td>19:00</td><td class="eliminate">Otišla PRIJE 19:30</td></tr>
+    <tr><td class="eliminate">Haris Pašić</td><td>18:00</td><td>19:15</td><td class="eliminate">Otišao PRIJE 19:30</td></tr>
+    <tr><td class="eliminate">Svi ostali</td><td>07-11h</td><td>13-18h</td><td class="eliminate">Otišli mnogo ranije</td></tr>
+  </tbody></table>
+  <div class="dokaz" style="margin-top:8px">
+    <strong>20 → 10 u zgradi → 2 tokom ubistva: Emir Begović i Dino Delić</strong>
+  </div>
+</section>
+</section>
+
+<!-- ============================================================ -->
+<!-- ZADATAK 2: SVJEDOCI -->
+<!-- ============================================================ -->
+<section hidden="" aria-hidden="true" class="stack future" style="display: none;" data-previous-indexv="0">
+<section style="display: none;">
+  <h2>Zadatak 2 — Provjerite alibije <span class="zadatak-badge">ZADATAK</span></h2>
+  <p style="font-size:0.62em;text-align:left">
+    Učitajte <code>izjave_svjedoka.csv</code> i istražite:
+  </p>
+  <ul>
+    <li>Koliko izjava ukupno postoji?</li>
+    <li>Koje izjave spominju <strong>Emira Begovića</strong>?</li>
+    <li>Šta svjedoci kažu o <strong>Dinu Deliću</strong> — gdje je bio?</li>
+    <li>Postoje li izjave koje NE spominju nikoga po imenu?
+      Šta te izjave opisuju?</li>
+  </ul>
+  <div class="upozorenje">
+    <strong>Ključno pitanje:</strong> Izjava IZ-003 opisuje
+    "visokog muškarca, tamna kosa". Ko od osumnjičenih
+    odgovara opisu? Provjerite <code>visina_cm</code> i <code>boja_kose</code>!<br>
+    <strong>Pažnja:</strong> Možda više osoba odgovara — provjerite ko od njih je bio u zgradi!
+  </div>
+  <p style="font-size:0.5em;color:#999;margin-top:16px">⮟ Pritisnite dolje za hint</p>
+</section>
+<section class="future" aria-hidden="true" style="display: none;">
+  <h2>Zadatak 2 <span class="hint-badge">HINT</span></h2>
+  <pre class="code-wrapper"><code class="language-python hljs">svjedoci = pd.read_csv(<span class="hljs-string">"izjave_svjedoka.csv"</span>)
+
+<span class="hljs-comment"># Izjave o Emiru</span>
+emir_izjave = svjedoci[svjedoci[<span class="hljs-string">"spominje_osumnjicenog"</span>] == <span class="hljs-string">"Emir Begović"</span>]
+<span class="hljs-built_in">print</span>(emir_izjave[[<span class="hljs-string">"izjava_id"</span>, <span class="hljs-string">"vrijeme"</span>, <span class="hljs-string">"svjedok"</span>, <span class="hljs-string">"opis"</span>]].to_string(index=<span class="hljs-literal">False</span>))
+
+<span class="hljs-comment"># Izjave o Dinu</span>
+dino_izjave = svjedoci[svjedoci[<span class="hljs-string">"svjedok"</span>] == <span class="hljs-string">"Dino Delić"</span>]
+<span class="hljs-built_in">print</span>(dino_izjave[[<span class="hljs-string">"vrijeme"</span>, <span class="hljs-string">"lokacija"</span>, <span class="hljs-string">"opis"</span>]].to_string(index=<span class="hljs-literal">False</span>))
+
+<span class="hljs-comment"># Izjave bez imenovanog osumnjičenog</span>
+nepoznati = svjedoci[svjedoci[<span class="hljs-string">"spominje_osumnjicenog"</span>].isna() |
+                      (svjedoci[<span class="hljs-string">"spominje_osumnjicenog"</span>] == <span class="hljs-string">""</span>)]
+<span class="hljs-built_in">print</span>(nepoznati[[<span class="hljs-string">"izjava_id"</span>, <span class="hljs-string">"vrijeme"</span>, <span class="hljs-string">"opis"</span>]].to_string(index=<span class="hljs-literal">False</span>))
+
+<span class="hljs-comment"># Ko odgovara opisu "visok, tamna kosa"?</span>
+osumnjiceni = pd.read_csv(<span class="hljs-string">"osumnjiceni.csv"</span>)
+<span class="hljs-built_in">print</span>(osumnjiceni[(osumnjiceni[<span class="hljs-string">"visina_cm"</span>] &gt; <span class="hljs-number">180</span>) &amp;
+                   (osumnjiceni[<span class="hljs-string">"boja_kose"</span>] == <span class="hljs-string">"crna"</span>)]
+      [[<span class="hljs-string">"ime_prezime"</span>, <span class="hljs-string">"visina_cm"</span>, <span class="hljs-string">"boja_kose"</span>]].to_string(index=<span class="hljs-literal">False</span>))
+</code></pre>
+  <p style="font-size:0.5em;color:#999;margin-top:16px">⮟ Pritisnite dolje za rješenje</p>
+</section>
+<section class="future" aria-hidden="true" style="display: none;">
+  <h2>Zadatak 2 <span class="rjesenje-badge">RJEŠENJE</span></h2>
+  <div class="cols">
+    <div class="col">
+      <p style="font-size:0.55em;font-weight:bold;color:var(--ipit-blue)">Svjedoci o Emiru:</p>
+      <ul style="font-size:0.85em">
+        <li>18:50 — ušao u lift za <strong>3. sprat</strong></li>
+        <li>20:20 — sišao <strong>uznemiren, priča na telefon</strong></li>
+        <li>21:00 — izašao, <strong>ne gleda zaštitara u oči</strong></li>
+        <li>18:25 — viđen kako <strong>parkira na parkingu</strong></li>
+        <li>Dan ranije — <strong>svađao se s žrtvom oko finansija</strong></li>
+      </ul>
+    </div>
+    <div class="col">
+      <p style="font-size:0.55em;font-weight:bold;color:var(--ipit-blue)">Dino Delić:</p>
+      <ul style="font-size:0.85em">
+        <li>Bio na <strong>recepciji</strong> cijelo veče</li>
+        <li>Dao 5 izjava kao svjedok — vidio ljude kako prolaze</li>
+        <li><strong>Nije mogao biti na 3. spratu</strong></li>
+      </ul>
+      <p style="font-size:0.55em;font-weight:bold;color:var(--ipit-blue);margin-top:12px">Fizički opis (&gt;180cm, crna kosa):</p>
+      <ul style="font-size:0.85em">
+        <li>Emir Begović: 188cm, crna ✔</li>
+        <li>Muhamed Šabanović: 185cm, crna ✔</li>
+        <li>Ali Muhamed je bio u <strong>Općini</strong> cijeli dan!</li>
+      </ul>
+    </div>
+  </div>
+  <div class="dokaz">
+    <strong>Dino eliminisan</strong> (bio na recepciji). Muhamed eliminisan (bio u Općini).
+    Jedini preostali: <strong>Emir Begović</strong> — 188cm, crna kosa, bio na 3. spratu.
+  </div>
+</section>
+</section>
+
+<!-- ============================================================ -->
+<!-- ZADATAK 3: TELEFONI -->
+<!-- ============================================================ -->
+<section hidden="" aria-hidden="true" class="stack future" style="display: none;" data-previous-indexv="0">
+<section style="display: none;">
+  <h2>Zadatak 3 — Telefonski zapisi <span class="zadatak-badge">ZADATAK</span></h2>
+  <p style="font-size:0.62em;text-align:left">
+    Ovo je <strong>ključni zadatak</strong>!
+    Koristite <code>merge()</code> s <code>left_on</code> / <code>right_on</code>.
+  </p>
+  <ul>
+    <li>Učitajte <code>telefonski_zapisi.csv</code> i <code>osumnjiceni.csv</code></li>
+    <li>Spojite tabele da saznate <strong>ko je pozivao</strong>
+      (<code>telefon_pozivatelja</code> → <code>telefon</code>)</li>
+    <li>Filtrirajte pozive s datumom <strong>2026-03-15</strong> i nakon <strong>20:00</strong></li>
+    <li>Postoji li broj koji neko zove a <strong>ne pripada nijednom osumnjičenom</strong>?</li>
+  </ul>
+  <div class="upozorenje">
+    <strong>173 telefonska zapisa</strong> — bez merge-a i filtriranja je
+    nemoguće ovo ručno riješiti!
+  </div>
+  <p style="font-size:0.5em;color:#999;margin-top:16px">⮟ Pritisnite dolje za hint</p>
+</section>
+<section class="future" aria-hidden="true" style="display: none;">
+  <h2>Zadatak 3 <span class="hint-badge">HINT</span></h2>
+  <pre class="code-wrapper"><code class="language-python hljs">telefoni = pd.read_csv(<span class="hljs-string">"telefonski_zapisi.csv"</span>)
+osumnjiceni = pd.read_csv(<span class="hljs-string">"osumnjiceni.csv"</span>)
+
+<span class="hljs-comment"># 1. Merge za POZIVATELJA</span>
+sa_imenima = telefoni.merge(
+    osumnjiceni[[<span class="hljs-string">"ime_prezime"</span>, <span class="hljs-string">"telefon"</span>]],
+    left_on=<span class="hljs-string">"telefon_pozivatelja"</span>,
+    right_on=<span class="hljs-string">"telefon"</span>, how=<span class="hljs-string">"left"</span>)
+sa_imenima = sa_imenima.rename(columns={<span class="hljs-string">"ime_prezime"</span>: <span class="hljs-string">"pozivatelj"</span>})
+
+<span class="hljs-comment"># 2. Merge za PRIMAOCA (dvostruki merge!)</span>
+sa_imenima = sa_imenima.merge(
+    osumnjiceni[[<span class="hljs-string">"ime_prezime"</span>, <span class="hljs-string">"telefon"</span>]],
+    left_on=<span class="hljs-string">"telefon_primaoca"</span>,
+    right_on=<span class="hljs-string">"telefon"</span>, how=<span class="hljs-string">"left"</span>,
+    suffixes=(<span class="hljs-string">""</span>, <span class="hljs-string">"_primalac"</span>))
+sa_imenima = sa_imenima.rename(columns={<span class="hljs-string">"ime_prezime"</span>: <span class="hljs-string">"primalac"</span>})
+
+<span class="hljs-comment"># 3. Emirovi pozivi, 15. mart, nakon 20:00</span>
+emir_kasno = sa_imenima[
+    (sa_imenima[<span class="hljs-string">"pozivatelj"</span>] == <span class="hljs-string">"Emir Begović"</span>) &amp;
+    (sa_imenima[<span class="hljs-string">"datum"</span>] == <span class="hljs-string">"2026-03-15"</span>) &amp;
+    (sa_imenima[<span class="hljs-string">"vrijeme"</span>] &gt; <span class="hljs-string">"20:00"</span>)]
+<span class="hljs-built_in">print</span>(emir_kasno[[<span class="hljs-string">"vrijeme"</span>, <span class="hljs-string">"telefon_primaoca"</span>, <span class="hljs-string">"primalac"</span>,
+                   <span class="hljs-string">"trajanje_sekundi"</span>]].sort_values(<span class="hljs-string">"vrijeme"</span>)
+      .to_string(index=<span class="hljs-literal">False</span>))
+<span class="hljs-comment"># NaN u koloni "primalac" = broj ne pripada nijednom osumnjičenom!</span>
+</code></pre>
+  <p style="font-size:0.5em;color:#999;margin-top:16px">⮟ Pritisnite dolje za rješenje</p>
+</section>
+<section class="future" aria-hidden="true" style="display: none;">
+  <h2>Zadatak 3 <span class="rjesenje-badge">RJEŠENJE</span></h2>
+  <p style="font-size:0.6em;text-align:left;font-weight:bold;color:var(--ipit-blue)">
+    Emirovi pozivi nakon 20:00 na dan ubistva:
+  </p>
+  <table>
+    <tbody><tr><th>Vrijeme</th><th>Broj primaoca</th><th>Primalac</th><th>Trajanje</th><th>Tip</th></tr>
+    <tr><td><strong>20:20</strong></td><td>066999000</td><td class="highlight-red">NEPOZNAT</td><td>45s</td><td>poziv</td></tr>
+    <tr><td>20:35</td><td>062777888</td><td>Nermina Osmić</td><td>0s</td><td>propušten</td></tr>
+    <tr><td><strong>22:00</strong></td><td>066999000</td><td class="highlight-red">NEPOZNAT</td><td>30s</td><td>poziv</td></tr>
+  </tbody></table>
+  <div class="dokaz" style="margin-top:12px">
+    <strong>U 20:20 — odmah nakon ubistva!</strong> — Emir zove nepoznat broj 066999000 (45 sekundi).<br>
+    Ponovo zove isti broj u 22:00. Ovaj broj <strong>ne pripada nijednom od 20 osumnjičenih</strong>.<br><br>
+    Također: fiksni broj <strong>035250100</strong> (agencija za naplatu?) je zvao Emira u 15:30 tog dana.
+  </div>
+</section>
+</section>
+
+<!-- ============================================================ -->
+<!-- ZADATAK 4: FINANSIJE -->
+<!-- ============================================================ -->
+<section hidden="" aria-hidden="true" class="stack future" style="display: none;" data-previous-indexv="0">
+<section style="display: none;">
+  <h2>Zadatak 4 — Motiv: finansijska analiza <span class="zadatak-badge">ZADATAK</span></h2>
+  <p style="font-size:0.62em;text-align:left">
+    Učitajte <code>finansijski_zapisi.csv</code> i istražite:
+  </p>
+  <ul>
+    <li>Koliko zapisa ima svaki osumnjičeni? <code>value_counts()</code></li>
+    <li>Ko ima <strong>negativan ukupni bilans</strong>?
+      <code>groupby("ime_prezime")["iznos_KM"].sum()</code></li>
+    <li>Koji osumnjičeni ima zapise u kategoriji <strong>"osiguranje"</strong>?
+      Pročitajte kolonu <code>opis</code> pažljivo!</li>
+    <li>Postoji li zapis s iznosom <strong>0 KM</strong>? Šta se desilo?</li>
+  </ul>
+  <div class="upozorenje">
+    <strong>251 finansijskih zapisa</strong> za 20+ osoba — <code>groupby</code> je jedini način
+    da brzo vidite ko je u problemu!
+  </div>
+  <p style="font-size:0.5em;color:#999;margin-top:16px">⮟ Pritisnite dolje za hint</p>
+</section>
+<section class="future" aria-hidden="true" style="display: none;">
+  <h2>Zadatak 4 <span class="hint-badge">HINT</span></h2>
+  <pre class="code-wrapper"><code class="language-python hljs">finansije = pd.read_csv(<span class="hljs-string">"finansijski_zapisi.csv"</span>)
+finansije[<span class="hljs-string">"iznos_KM"</span>] = finansije[<span class="hljs-string">"iznos_KM"</span>].astype(<span class="hljs-built_in">float</span>)
+
+<span class="hljs-comment"># Bilans po osobi</span>
+bilans = finansije.groupby(<span class="hljs-string">"ime_prezime"</span>)[<span class="hljs-string">"iznos_KM"</span>].<span class="hljs-built_in">sum</span>().sort_values()
+<span class="hljs-built_in">print</span>(bilans)
+
+<span class="hljs-comment"># Zapisi o osiguranju</span>
+osiguranje = finansije[finansije[<span class="hljs-string">"kategorija"</span>] == <span class="hljs-string">"osiguranje"</span>]
+<span class="hljs-built_in">print</span>(osiguranje[[<span class="hljs-string">"ime_prezime"</span>, <span class="hljs-string">"iznos_KM"</span>, <span class="hljs-string">"opis"</span>]].to_string(index=<span class="hljs-literal">False</span>))
+
+<span class="hljs-comment"># Neuspjele transakcije (iznos = 0)</span>
+neuspjele = finansije[finansije[<span class="hljs-string">"iznos_KM"</span>] == <span class="hljs-number">0</span>]
+<span class="hljs-built_in">print</span>(neuspjele[[<span class="hljs-string">"ime_prezime"</span>, <span class="hljs-string">"datum"</span>, <span class="hljs-string">"opis"</span>]].to_string(index=<span class="hljs-literal">False</span>))
+</code></pre>
+  <p style="font-size:0.5em;color:#999;margin-top:16px">⮟ Pritisnite dolje za rješenje</p>
+</section>
+<section class="future" aria-hidden="true" style="display: none;">
+  <h2>Zadatak 4 <span class="rjesenje-badge">RJEŠENJE</span></h2>
+  <div class="cols">
+    <div class="col">
+      <p style="font-size:0.55em;font-weight:bold;color:var(--ipit-blue)">Bilans (najgori):</p>
+      <table>
+        <tbody><tr><th>Ime</th><th>Bilans (KM)</th></tr>
+        <tr><td class="highlight-red">Emir Begović</td><td class="highlight-red">-42,600</td></tr>
+        <tr><td>Svi ostali</td><td>+1,000 do +10,000</td></tr>
+      </tbody></table>
+      <p style="font-size:0.55em;font-weight:bold;color:var(--ipit-blue);margin-top:12px">Neuspjela transakcija:</p>
+      <ul style="font-size:0.85em">
+        <li>Emir, <strong>15. mart</strong> — "Nedovoljno sredstava"</li>
+        <li>Na dan ubistva mu je propala transakcija!</li>
+      </ul>
+    </div>
+    <div class="col">
+      <p style="font-size:0.55em;font-weight:bold;color:var(--ipit-blue)">Osiguranje:</p>
+      <ul style="font-size:0.85em">
+        <li><strong>Emir</strong> plaća policu životnog osiguranja za <strong>poslovnog partnera</strong></li>
+        <li><strong>Emina Softić</strong> ima zapis: <em>"Partnersko životno osiguranje sa Emir Begović — <span class="highlight-red">korisnik u slučaju smrti: Emir Begović</span>"</em></li>
+      </ul>
+    </div>
+  </div>
+  <div class="dokaz" style="margin-top:12px">
+    <strong>MOTIV PRONAĐEN!</strong> Emir ima dugove od -42,600 KM, a u slučaju smrti Dr. Softić
+    dobija isplatu životnog osiguranja. Na dan ubistva mu je čak propala transakcija jer nema novca.
+  </div>
+</section>
+</section>
+
+<!-- ============================================================ -->
+<!-- ZADATAK 5: IZVJEŠTAJ -->
+<!-- ============================================================ -->
+<section hidden="" aria-hidden="true" class="stack future" style="display: none;" data-previous-indexv="0">
+<section style="display: none;">
+  <h2>Zadatak 5 — Napišite izvještaj <span class="zadatak-badge">ZADATAK</span></h2>
+  <p style="font-size:0.62em;text-align:left">
+    Spojite sve dokaze i napišite zaključak u Pythonu:
+  </p>
+  <pre class="code-wrapper"><code class="language-python hljs"><span class="hljs-built_in">print</span>(<span class="hljs-string">"="</span> * <span class="hljs-number">55</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">"IZVJEŠTAJ O ISTRAZI — Slučaj Dr. Emina Softić"</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">"="</span> * <span class="hljs-number">55</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f"Počinilac: ..."</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f"Motiv: ..."</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f"Dokaz 1 (prisustvo): ..."</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f"Dokaz 2 (svjedoci): ..."</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f"Dokaz 3 (telefon): ..."</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f"Dokaz 4 (finansije): ..."</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f"Zaključak: ..."</span>)
+</code></pre>
+  <div class="lekcija">
+    <strong>Obrazložite</strong> svaki dokaz jednom rečenicom.
+    Koristite konkretne brojeve i vremena iz vaše analize!
+  </div>
+  <p style="font-size:0.5em;color:#999;margin-top:16px">⮟ Pritisnite dolje za kompletno rješenje</p>
+</section>
+<section class="future" aria-hidden="true" style="display: none;">
+  <h2>Zadatak 5 <span class="rjesenje-badge">RJEŠENJE</span></h2>
+  <pre class="code-wrapper"><code class="language-python hljs"><span class="hljs-built_in">print</span>(<span class="hljs-string">"="</span> * <span class="hljs-number">55</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">"IZVJEŠTAJ O ISTRAZI — Slučaj Dr. Emina Softić"</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">"="</span> * <span class="hljs-number">55</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f"Počinilac: Emir Begović (42), poslovni partner"</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f"Motiv: Dugovi od -42,600 KM + polica životnog"</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f"       osiguranja na žrtvu (korisnik: Emir)"</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f"Dokaz 1: Pristupna kartica — ušao 18:45,"</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f"         izašao 21:10. Jedini osumnjičeni u"</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f"         zgradi tokom ubistva (19:30-20:30)."</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f"Dokaz 2: Svjedok vidio visokog muškarca, tamna"</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f"         kosa (188cm, crna) kako izlazi iz"</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f"         kancelarije 301 u 20:15, uznemiren."</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f"Dokaz 3: U 20:20 zvao nepoznat broj 066999000"</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f"         (45s). Ponovo u 22:00 (30s)."</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f"Dokaz 4: groupby().sum() = -42,600 KM duga."</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f"         Polica osiguranja: korisnik u slučaju"</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f"         smrti žrtve je Emir Begović."</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">"="</span> * <span class="hljs-number">55</span>)
+</code></pre>
+</section>
+</section>
+
+<!-- ============================================================ -->
+<!-- DIVIDER DIO 3 -->
+<!-- ============================================================ -->
+<section hidden="" aria-hidden="true" class="future" style="display: none;">
+  <div class="divider" style="padding:60px 40px;border-radius:10px;text-align:center">
+    <h2 style="font-size:1em;border:none;color:white">DIO 3 — Rješenje i pregled</h2>
+    <p style="font-size:0.6em;color:#cde">Ko je ubio Dr. Eminu Softić?</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- RJEŠENJE -->
+<!-- ============================================================ -->
+<section hidden="" aria-hidden="true" class="future" style="display: none;">
+  <h2>Ko je ubio Dr. Eminu Softić?</h2>
+  <p style="font-size:0.7em;text-align:center;margin:16px 0">
+    <strong>Emir Begović</strong> — poslovni partner
+  </p>
+  <table>
+    <tbody><tr><th>Dokaz</th><th>Detalj</th></tr>
+    <tr><td>Pristupna kartica</td><td>Ušao 18:45, izašao 21:10 — jedini osumnjičeni u zgradi tokom ubistva</td></tr>
+    <tr><td>Svjedok (Dino)</td><td>Vidio Emira kako ulazi u lift za 3. sprat u 18:50</td></tr>
+    <tr><td>Svjedok (Fatima)</td><td>Čula svađu u kancelariji 301 u 19:45</td></tr>
+    <tr><td>Svjedok (Fatima)</td><td>Visok muškarac, tamna kosa izlazi u 20:15 — Emir: 188cm, crna</td></tr>
+    <tr><td>Svjedok (Dino)</td><td>Emir prošao uznemiren u 20:20, priča na telefon</td></tr>
+    <tr><td>Telefon</td><td>20:20 → nepoznat broj 066999000 (45s). Ponovo 22:00.</td></tr>
+    <tr><td>Finansije</td><td>Dugovi: -42,600 KM. Propala transakcija 15. marta.</td></tr>
+    <tr><td>Motiv</td><td>Korisnik police životnog osiguranja žrtve</td></tr>
+  </tbody></table>
+</section>
+
+<!-- ============================================================ -->
+<!-- MERGE PREGLED -->
+<!-- ============================================================ -->
+<section hidden="" aria-hidden="true" class="future" style="display: none;">
+  <h2>Pregled — merge() u praksi</h2>
+  <table>
+    <tbody><tr><th>Šta smo spajali</th><th>Kolona za spajanje</th><th>Tip</th></tr>
+    <tr>
+      <td>Kartice + Osumnjičeni</td>
+      <td><code>on="ime_prezime"</code></td>
+      <td>Ista kolona</td>
+    </tr>
+    <tr>
+      <td>Telefoni + Osumnjičeni</td>
+      <td><code>left_on="telefon_pozivatelja"</code><br><code>right_on="telefon"</code></td>
+      <td>Različite kolone</td>
+    </tr>
+  </tbody></table>
+  <pre class="code-wrapper"><code class="language-python hljs"><span class="hljs-comment"># 1. Ista kolona u obje tabele:</span>
+df1.merge(df2, on=<span class="hljs-string">"ime_prezime"</span>)
+
+<span class="hljs-comment"># 2. Različite kolone:</span>
+df1.merge(df2, left_on=<span class="hljs-string">"telefon_pozivatelja"</span>, right_on=<span class="hljs-string">"telefon"</span>)
+
+<span class="hljs-comment"># 3. Zadrži sve iz lijeve tabele (left join):</span>
+df1.merge(df2, on=<span class="hljs-string">"kol"</span>, how=<span class="hljs-string">"left"</span>)
+</code></pre>
+</section>
+
+<!-- ============================================================ -->
+<!-- PREGLED KONCEPATA -->
+<!-- ============================================================ -->
+<section hidden="" aria-hidden="true" class="future" style="display: none;">
+  <h2>Pregled novih i ponovljenih koncepata</h2>
+  <table>
+    <tbody><tr><th>Koncept</th><th>Novi/Ponovljen</th><th>Korak istrage</th></tr>
+    <tr><td><code>merge(on="kol")</code></td><td><strong style="color:var(--ipit-accent)">NOVO</strong></td><td>Kartice + Osumnjičeni</td></tr>
+    <tr><td><code>merge(left_on, right_on)</code></td><td><strong style="color:var(--ipit-accent)">NOVO</strong></td><td>Telefoni + Osumnjičeni</td></tr>
+    <tr><td><code>merge(how="left")</code></td><td><strong style="color:var(--ipit-accent)">NOVO</strong></td><td>Nepoznati telefonski brojevi</td></tr>
+    <tr><td><code>df[uslov]</code> filtriranje</td><td>Ponovljeno</td><td>Svaki korak istrage</td></tr>
+    <tr><td><code>groupby().sum()</code></td><td>Ponovljeno</td><td>Finansijska analiza</td></tr>
+    <tr><td><code>value_counts()</code></td><td>Ponovljeno</td><td>Brojanje zapisa</td></tr>
+    <tr><td><code>sort_values()</code></td><td>Ponovljeno</td><td>Rangiranje po iznosu</td></tr>
+    <tr><td><code>isna()</code></td><td>Ponovljeno</td><td>NaN u karticama i izjavama</td></tr>
+  </tbody></table>
+</section>
+
+<!-- ============================================================ -->
+<!-- ZAKLJUČAK -->
+<!-- ============================================================ -->
+<section hidden="" aria-hidden="true" class="future" style="display: none;">
+  <h2>Šta smo danas naučili?</h2>
+  <ul>
+    <li><strong>merge()</strong> spaja dvije tabele po zajedničkoj koloni — ključni alat za rad s više dataseta</li>
+    <li><strong>on="kolona"</strong> kad se kolona isto zove u obje tabele</li>
+    <li><strong>left_on / right_on</strong> kad se kolone različito zovu</li>
+    <li><strong>how="left"</strong> kad želimo zadržati sve redove iz lijeve tabele</li>
+    <li><strong>Realni podaci su u više tabela</strong> — merge() ih povezuje u smislenu cjelinu</li>
+  </ul>
+  <div style="text-align:center;margin-top:24px">
+    <p style="font-size:0.65em;color:#888;font-style:italic">
+      "Jedan dataset priča dio priče. Merge() vam otkriva cijelu istinu."
+    </p>
+  </div>
+</section>
+
+
+</div>
+<div class="backgrounds"><div class="slide-background present" data-loaded="true" style="display: block;"><div class="slide-background-content"></div></div><div class="slide-background future" data-loaded="true" style="display: block;"><div class="slide-background-content"></div></div><div class="slide-background future" data-loaded="true" style="display: block;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;" data-loaded="true"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;" data-loaded="true"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;" data-loaded="true"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;" data-loaded="true"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background stack future" style="display: none;"><div class="slide-background-content"></div><div class="slide-background present" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div></div><div class="slide-background stack future" style="display: none;"><div class="slide-background-content"></div><div class="slide-background present" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div></div><div class="slide-background stack future" style="display: none;"><div class="slide-background-content"></div><div class="slide-background present" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div></div><div class="slide-background stack future" style="display: none;"><div class="slide-background-content"></div><div class="slide-background present" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div></div><div class="slide-background stack future" style="display: none;"><div class="slide-background-content"></div><div class="slide-background present" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div></div><div class="slide-number" style="display: block;"><a href="https://ipi-nastava.ba/moodle/pluginfile.php/15645/mod_resource/content/1/UuAP%20-%20Auditorne%208.html#/">
+					<span class="slide-number-a">1</span>
+					</a></div><aside class="controls" data-controls-layout="bottom-right" data-controls-back-arrows="faded" style="display: block;"><button class="navigate-left" aria-label="previous slide" disabled="disabled"><div class="controls-arrow"></div></button>
+			<button class="navigate-right enabled" aria-label="next slide"><div class="controls-arrow"></div></button>
+			<button class="navigate-up" aria-label="above slide" disabled="disabled"><div class="controls-arrow"></div></button>
+			<button class="navigate-down" aria-label="below slide" disabled="disabled"><div class="controls-arrow"></div></button></aside><div class="progress" style="display: block;"><span style="transform: scaleX(0);"></span></div><div class="speaker-notes" data-prevent-swipe="" tabindex="0"></div><div class="pause-overlay"><button class="resume-button">Resume presentation</button></div><div class="aria-status" aria-live="polite" aria-atomic="true" style="position: absolute; height: 1px; width: 1px; overflow: hidden; clip: rect(1px, 1px, 1px, 1px);">Uvod u analizu podataka Auditorne vježbe 8 Pandas Murder Mystery Ko je ubio Dr. Eminu Softić? Pandas IV — Spajanje podataka s merge() </div></div>
+
+<div class="footer">Uvod u analizu podataka — Auditorne vježbe 8</div>
+
+<script src="./reveal.min.js.download"></script>
+<script src="./highlight.min.js.download"></script>
+<script src="./notes.min.js.download"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    slideNumber: true,
+    transition: 'slide',
+    transitionSpeed: 'fast',
+    controls: true,
+    progress: true,
+    center: false,
+    width: 1100,
+    height: 700,
+    margin: 0.06,
+    plugins: [ RevealHighlight, RevealNotes ]
+  });
+</script>
+
+
+</body></html>
