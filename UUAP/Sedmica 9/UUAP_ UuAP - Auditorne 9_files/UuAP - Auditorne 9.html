@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<!-- saved from url=(0103)https://ipi-nastava.ba/moodle/pluginfile.php/15830/mod_resource/content/1/UuAP%20-%20Auditorne%209.html -->
+<html lang="bs" class="reveal-full-page"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auditorne vježbe 9 — Matplotlib: Vizualizacija podataka</title>
+<link rel="stylesheet" href="./reveal.min.css">
+<link rel="stylesheet" href="./white.min.css">
+<link rel="stylesheet" href="./github.min.css">
+<style>
+  :root {
+    --ipit-blue: #1a3f6e;
+    --ipit-light: #3a6ea8;
+    --ipit-accent: #c0392b;
+    --code-bg: #f4f6f9;
+    --evidence-green: #27ae60;
+    --hint-orange: #e67e22;
+  }
+
+  .reveal {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 32px;
+  }
+
+  .reveal .slide-number { color: var(--ipit-blue); font-size: 14px; }
+
+  /* Title slide */
+  .reveal .naslov-slide h1 {
+    color: white;
+    font-size: 1.3em;
+    text-shadow: 1px 2px 4px rgba(0,0,0,0.4);
+  }
+  .reveal .naslov-slide {
+    background: linear-gradient(135deg, var(--ipit-blue) 0%, var(--ipit-light) 100%);
+    border-radius: 8px;
+    padding: 20px;
+  }
+
+  /* Section divider slides */
+  .reveal .divider {
+    background: var(--ipit-blue);
+    border-radius: 8px;
+  }
+  .reveal .divider h2 { color: white; font-size: 1.1em; border: none; }
+  .reveal .divider p  { color: #cde; font-size: 0.6em; }
+
+  /* Standard slide heading */
+  .reveal h2 {
+    color: var(--ipit-blue);
+    font-size: 0.85em;
+    border-bottom: 3px solid var(--ipit-light);
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+    text-align: left;
+  }
+  .reveal h3 {
+    color: var(--ipit-blue);
+    font-size: 0.72em;
+    text-align: left;
+  }
+
+  /* Lists */
+  .reveal ul { font-size: 0.72em; text-align: left; }
+  .reveal ul li { margin-bottom: 8px; line-height: 1.4; }
+  .reveal ul ul { font-size: 0.9em; }
+  .reveal ul ul li { margin-bottom: 4px; }
+
+  /* Code blocks */
+  .reveal pre {
+    width: 100%;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    border-left: 4px solid var(--ipit-light);
+    border-radius: 4px;
+    font-size: 0.55em;
+    margin: 8px 0;
+  }
+  .reveal code.hljs { padding: 12px 16px; background: var(--code-bg); }
+  .reveal p code, .reveal li code {
+    background: var(--code-bg);
+    color: var(--ipit-accent);
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 0.85em;
+  }
+
+  /* Tables */
+  .reveal table { font-size: 0.58em; width: 100%; border-collapse: collapse; }
+  .reveal table th {
+    background: var(--ipit-blue);
+    color: white;
+    padding: 6px 10px;
+    text-align: left;
+  }
+  .reveal table td { padding: 5px 10px; border-bottom: 1px solid #ddd; }
+  .reveal table tr:nth-child(even) td { background: #f0f4f9; }
+
+  /* Callout boxes */
+  .lekcija {
+    background: #e8f4fd;
+    border-left: 5px solid var(--ipit-light);
+    border-radius: 4px;
+    padding: 10px 16px;
+    margin-top: 12px;
+    font-size: 0.65em;
+    text-align: left;
+  }
+  .lekcija strong { color: var(--ipit-blue); }
+
+  .upozorenje {
+    background: #fdf3e7;
+    border-left: 5px solid var(--hint-orange);
+    border-radius: 4px;
+    padding: 10px 16px;
+    margin-top: 12px;
+    font-size: 0.65em;
+    text-align: left;
+  }
+
+  .dokaz {
+    background: #e8fdf0;
+    border-left: 5px solid var(--evidence-green);
+    border-radius: 4px;
+    padding: 10px 16px;
+    margin-top: 12px;
+    font-size: 0.65em;
+    text-align: left;
+  }
+  .dokaz strong { color: #1a7a42; }
+
+  /* Two-column layout */
+  .cols { display: flex; gap: 20px; align-items: flex-start; }
+  .col  { flex: 1; }
+
+  /* Zadatak badge */
+  .zadatak-badge {
+    display: inline-block;
+    background: var(--ipit-blue);
+    color: white;
+    padding: 2px 12px;
+    border-radius: 20px;
+    font-size: 0.5em;
+    vertical-align: middle;
+    margin-left: 8px;
+  }
+  .hint-badge {
+    display: inline-block;
+    background: var(--hint-orange);
+    color: white;
+    padding: 2px 12px;
+    border-radius: 20px;
+    font-size: 0.5em;
+    vertical-align: middle;
+    margin-left: 8px;
+  }
+  .novo-badge {
+    display: inline-block;
+    background: var(--evidence-green);
+    color: white;
+    padding: 2px 12px;
+    border-radius: 20px;
+    font-size: 0.5em;
+    vertical-align: middle;
+    margin-left: 8px;
+  }
+
+  /* Footer */
+  .reveal .footer {
+    position: fixed;
+    bottom: 8px;
+    left: 20px;
+    font-size: 12px;
+    color: #aaa;
+  }
+
+  .reveal .highlight-red { color: var(--ipit-accent); font-weight: bold; }
+  .reveal .highlight-blue { color: var(--ipit-blue); font-weight: bold; }
+</style>
+<style>:root .inset-x-0[x-data="adblockBanner()"], :root #hero a[download="Unicore.zip"], :root body > div[data-captcha-enable="true"] > div.cleanslate[id^="google-captcha-"] > div.captcha-box, :root html > #__cf_challenge_host__, :root html[data-scrapbook-source][data-scrapbook-create][data-scrapbook-title] > body.no-js > div.main-wrapper[role="main"] > div.main-content, :root html > body.body > div.container > div.content > form > table.optoutForm, :root html > body > div.container > form#unsubscribe-form[onsubmit="submitUnsubscribeForm(event)"], :root html[lang] > body:not([class]):not([id]):not([style]) > div.background-container > div.container > div.captcha-box, :root #plcontent > #bw-cf-root, :root body[data-m][style] > footer ~ #plcontent > #plgate, :root div.grid[aria-hidden="true"]:not([id]):not([style]) + main:not([class]):not([id]):not([style]) ~ div[style="position: fixed; inset: 0px; z-index: 2147483647;"]:not([class]):not([id]), :root html[data-page="macos-download"] > body[data-platform="macos"] > .app_wrap, :root body > .main-wrapper > .main-content > .intro > .checkbox-window, :root html > .cfmd-shadow-host, :root .wp-singular > iframe[srcdoc][allowfullscreen][allow*="clipboard-write"][style*="2147483647"], :root html > #nc-cover:not(body), :root body > .cf-root, :root .cjs-container > #checkbox-window, :root .wp-singular > div[data-sm][style*="2147483647"] > iframe[style*="100%"][allow*="clipboard-write"], :root #ipBar + .main, :root #mainBtn[onclick="startVerify()"], :root #turnstile[onclick="handleClick()"], :root body > .page > .verify-row, :root body > .page > #mainVerifyRow, :root body.wp-singular > div[id$="-overlay"] > div[id$="-container"] > div[class*="-container"] > div[id$="-checkbox-window"], :root html[lang] > body.ishome > div.adult + main.main, :root .flex a[href^="https://s.smartfloralab.com/"], :root div[data-ad-slot-name], :root .post-template-default a[href^="https://go."][href*="/smartpop/"], :root .container a[title="AI Jerk OFF"][href][target="_blank"], :root body > #mdl-register.modal.anm-e.regnow, :root .flex a[href^="http://adpostup.com/"], :root #app-root ~ a[href][target="_blank"][style="position: fixed;top: 0;left: 0;width: 100%;height: 100%;display: block;z-index: 9999999;cursor: auto"], :root #wrapper ~ a[href][target="_blank"][style="position: fixed;top: 0;left: 0;width: 100%;height: 100%;display: block;z-index: 9999999;cursor: auto"], :root .header ~ div[style^="position:fixed;inset:0;z-index:2147483647;background:black;opacity:0.01;height:"], :root #app a[href^="https://t.nettrck.store/"], :root img[width="728"][height="90"], :root button.btn[data-openuri*="/4/"], :root #adbtm[onclick="badr();"], :root a[href^="https://www.polybuzz.ai/"] img.responsive-image, :root .kln > a[href^="https://www.polybuzz.ai/"], :root html[lang][style^="--main-bg-color"] > body:not([class]):not([id]) > div#container[style="visibility: visible;"] > div#banner[style="opacity:0"] ~ main:not([class]):not([id]) > div#message, :root #donate > a[href][style][onclick="thank_you()"][target="_blank"][rel="nofollow"], :root .container a[href^="https://insensitiveshoweraudible.com/"], :root .jwplayer ~ div[style="position:absolute;top:0;left:0;width: 100%;height: 100%;z-index:2147483647"], :root div[style^="position: fixed; inset: 0px; z-index: 2147483647; background: black; opacity: 0.01"], :root .skel-layers-fixed a[href*=".com/smartpop/"], :root [style^="position: fixed; inset: 0px; z-index: 2147483647; background-color: transparent; pointer-events: auto; cursor: auto; margin: 0px; padding: 0px; display: block;"], :root body.glue-body > #cf-modal-overlay, :root .ads-iframe:not([style="position: absolute; left: -10px; top: -10px;"]), :root .ad-content:not(:empty), :root div[style="position: fixed; display: block; width: 100%; height: 100%; inset: 0px; background-color: rgba(0, 0, 0, 0); z-index: 300000;"], :root #weatherad:not(:empty), :root #topbannerad:not(:empty), :root #topBannerAd:not(:empty), :root #ad_img:not(:empty), :root #adContext:not(:empty), :root .ad-300x250:not(.ads), :root [data-ad-width]:not([style$="left: -10000px !important; top: -1000px !important;"]):not(.adsbygoogle), :root .adunit:not(.text-ad), :root .adslot_1:not(.text-ad), :root #ads-footer:not([style^="position: absolute; left: -5000px"]), :root a.tdn[href^="https://landing.brazzersnetwork.com/"], :root #ads-1:not([style^="position: absolute; left: -5000px"]), :root #adframe:not(frameset):not([style^="position: absolute; left: -5000px"]), :root #ad_slot:not([style^="position: absolute; left: -5000px"]), :root #ad_big:not([style^="position: absolute; left: -5000px"]), :root #ad_area:not([style^="position: absolute; left: -5000px"]), :root #ad_300:not([style^="position: absolute; left: -5000px"]), :root a[dontfo=""][style$="position: absolute; z-index: 2147483647;"], :root [href^="https://join.enjoyx.com/track/"], :root a[href*=".click/?z="][href*="&n"], :root [href^="//taghaugh.com/"], :root div[class$="player-promo-col"], :root [href^="https://www.safestcontentgate.com/"], :root [href^="//cadsecs.com/"], :root [href^="//mellowads.com/"], :root .cjs-container > #verify-window, :root [href^="https://fireads.online/"], :root html[lang="vi"] .sspp-area, :root html[lang="tr"] > body.has-footer-ad.has-pageskin-desktop a.pageskin-desktop-wrapper, :root html[lang="tr"] #aa-wp .container-ads-adjustment, :root body > a.visible[id][href][target="_blank"], :root body > div[style="position: fixed; inset: 0px; z-index: 2147483647; background: transparent; cursor: pointer;"], :root #videojs ~ div[style="position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; z-index: 2147483646;"], :root html > #bw-rc-host, :root .close-btn4[onclick="closeAd4()"], :root .close-btn3[onclick="closeAd3()"], :root .close-btn[onclick="closeAd()"], :root #go-to-top + div[id][class], :root .bb ~ main#container .containerAds, :root #midadd:not(:empty), :root #adzerk:not(:empty), :root #advert-header:not(:empty), :root div.card > div#cbRow.checkbox-row[onclick="startVerify()"], :root #tongkatlol ~ script[src^="/shrinke/js/"] ~ .main-content-box > div[style="width:100%;height:110px"], :root body > div[style$="z-index: 2147483647; top: 0px; left: 0px; position: fixed; display: block;"], :root html > body > div.container.m-p > #checkbox-window.checkbox-window, :root .container a[href^="https://seduced.com"][href*="ref="], :root #kt_player .fp-brand, :root a[id][href="https://toolkitspro.com"][rel^="noopener noreferrer"], :root #kt_player #ads_iframe, :root .header-container a[href^="https://candyai.gg/"], :root [src^="//dombnrs.com/"], :root #kt_player ~ #sp-player, :root [href^="https://klsdee.com/"], :root [href^="//producebreed.com/"], :root #modern-player-root ~ div[id^="custom-invisible-overlay-"][class^="custom-popup-overlay-"], :root [href="//xxxrevpushclcdu.com/app.webp"], :root [href^="https://adult.xyz/"], :root .code-block a[href^="https://ewxerd.site/"], :root [href^="https://popcash.net/"], :root a[href^="http://www.poweredbyliquidfire.mobi/"], :root [href^="https://t.mobtyb.com/"], :root [data-lnguri*="vipbox"], :root .reklama:not(.ads), :root a[href^="https://syndication.exdynsrv.com/splash.php"], :root [href*="/afu.php"], :root span[id^="ezoic-pub-ad-placeholder-"], :root ins.adsbygoogle[data-ad-slot], :root ins.adsbygoogle[data-ad-client], :root img[src^="https://s-img.adskeeper.com/"], :root #download a[download="Unicore.zip"], :root guj-ad, :root body[data-clipboard-code] > .main-wrapper, :root gpt-ad, :root div#spot-holder.spot-holder[style="display: block;"], :root div[ow-ad-unit-wrapper], :root div[id^="zergnet-widget"], :root html[lang] > body:not([class]):not([id]):not([style]) > div.container > div.recaptcha-box, :root div[id^="vuukle-ad-"], :root div[id^="taboola-stream-"], :root div[id^="sticky_ad_"], :root div[id^="st"][style^="z-index: 999999999;"], :root div[id^="rc-widget-"], :root html > body > div.content > dl > dd.dd1 > div.min_sider > form#form1[action="unsubscribe.php"], :root div[id^="mrec-leaderboard-"], :root div[id^="gpt_ad_"], :root div[id^="ezoic-pub-ad-"], :root .code-block a[target="_blank"][href^="https://"][href*=".com/"][href*="?key="], :root div[id^="dfp-ad-"], :root div[id^="crt-"][style], :root div[id^="adspot-"], :root a[onclick="openAuc();"], :root ps-connatix-module, :root div[id^="ad_position_"], :root [data-ad-module]:not([style$="left: -10000px !important; top: -1000px !important;"]):not(.adsbygoogle), :root a[id][href="https://chpadblock.com/"][rel^="noopener noreferrer"], :root div[id^="ad-div-"], :root div[id*="ScriptRoot"], :root div[id*="MarketGid"], :root #banner468:not([style^="position: absolute; left: -5000px"]), :root div[data-id-advertdfpconf], :root div[data-dfp-id], :root div[style="top: 0px; left: 0px; width: 1287px; height: 500px; position: fixed; z-index: 2147483647;"], :root hl-adsense, :root div[data-contentexchange-widget], :root div[data-alias="300x250 Ad 2"], :root div[data-adzone], :root #buy-sell-ads:not(:empty), :root div[data-adunit-path], :root div[data-adname], :root div[data-ad-targeting], :root div[data-ad-region], :root div[data-ad-placeholder], :root div[aria-label="Ads"], :root .google-ad:not(.testAd), :root display-ads, :root #ad_space:not([style^="position: absolute; left: -5000px"]), :root display-ad-component, :root atf-ad-slot, :root aside[id^="adrotate_widgets-"], :root div[style^="position:fixed;inset:0px;z-index:2147483647;background:black;opacity:0.01"], :root aside[aria-label="retailmedia.complimentarySponsored"], :root html[lang] > body#body > * > div.cvh.BlockClicksActivityBusy, :root amp-fx-flying-carpet, :root amp-embed[type="taboola"], :root html > #nochain-demo-frame:not(body), :root html[lang="tr"] #aa-wp .rnd-ads-adjustment, :root amp-connatix-player, :root div[id^="google_dfp_"], :root ad-slot, :root a[href^="https://www.purevpn.com/"][href*="&utm_source=aff-"], :root a[href^="https://www.onlineusershielder.com/"], :root html[lang="tr"] > body.has-footer-ad.has-pageskin-desktop a.pageskin-click-right, :root a[href^="https://financeads.net/tc.php?"], :root a[href^="https://www.mrskin.com/tour"], :root a[href^="https://www.infowarsstore.com/"] > img, :root a[href^="https://www.highperformancecpmgate.com/"], :root amp-ad, :root a[href^="https://www.highcpmrevenuenetwork.com/"], :root a[href^="https://www.get-express-vpn.com/offer/"], :root a[href^="https://lnkxt.bannerator.com/"], :root a[href^="https://www.geekbuying.com/dynamic-ads/"], :root #cmdTextDisplay ~ *, :root [href^="https://groorsoa.net/"], :root a[href*=".sadbaguette.com/"], :root a[href^="https://www.financeads.net/tc.php?"], :root a[href^="https://www.effectiveratecpm.com/"], :root [href^="https://www.herbanomic.com/"] > img, :root a[href^="https://www.dql2clk.com/"], :root [data-template-type="nativead"], :root a[href^="https://www.adultempire.com/"][href*="?partner_id="], :root a[href^="https://www.nutaku.net/signup/landing/"], :root a[href^="https://www.dating-finder.com/signup/?ai_d="], :root a[href^="https://wolf-327b.com/"], :root body > .content-wrapper > .cf-wrap, :root [data-ad-manager-id]:not([style$="left: -10000px !important; top: -1000px !important;"]):not(.adsbygoogle), :root a[href^="https://voluum.prom-xcams.com/"], :root a[href^="https://twinrdsyte.com/"], :root .category-ads:not(html):not(body):not(.post), :root a[href^="https://twinrdsrv.com/"], :root [href="https://snvhost.com/"], :root a[href^="https://trk.nfl-online-streams.club/"], :root a[href^="https://tracking.avapartner.com/"], :root a[href^="https://track.wg-aff.com"], :root a[href^="https://track.ultravpn.com/"], :root a[href^="https://track.afcpatrk.com/"], :root [href="https://t.me/Russia_Vs_Ukraine_War3"], :root a[href^="https://track.adform.net/"], :root a[href^="https://torguard.net/aff.php"] > img, :root .menu-item a[href^="https://go.rmhfrtnd.com"], :root [data-identity="adhesive-ad"], :root a[href^="https://tc.tradetracker.net/"] > img, :root a[href^="https://tatrck.com/"], :root [href^="https://zstacklife.com/"] img, :root a[href^="https://click.candyoffers.com/"], :root a[href^="https://t.aslnk.link/"], :root .container a[href^="https://go.mavrtracktor.com/"], :root a[onmousedown^="this.href='https://paid.outbrain.com/network/redir?"], :root a[href^="https://t.ajump1.com/"], :root a[href^="https://t.adating.link/"], :root a[href^="https://go.trackitalltheway.com/"], :root [href^="https://track.fiverr.com/visit/"] > img, :root a[href^="https://syndication.exoclick.com/"], :root a[href^="https://syndication.dynsrvtbg.com/"], :root div[data-alias="300x250 Ad 1"], :root a[href^="https://syndicate.contentsserved.com/"], :root a[href^="https://svb-analytics.trackerrr.com/"], :root a[onmousedown^="this.href='https://paid.outbrain.com/network/redir?"] + .ob_source, :root a[href^="http://www.iyalc.com/"], :root a[href^="https://claring-loccelkin.com/"], :root a[href^="https://stardomcoit.com/"], :root a[href^="https://track.aftrk5.com/"], :root a[href^="https://slkmis.com/"], :root a[href^="https://myclick-2.com/"], :root a[href^="https://sexynearme.com/"], :root a[href^="https://s.zlinkt.com/"], :root a[href^="https://s.zlinkr.com/"], :root bottomadblock, :root a[href^="https://s.zlinkd.com/"], :root a[href^="https://ad.doubleclick.net/"], :root a[href^="https://static.fleshlight.com/images/banners/"], :root a[href^="https://s.zlink7.com/"], :root a[href^="https://s.ma3ion.com/"], :root a[href^="https://www.privateinternetaccess.com/"] > img, :root a[href^="https://s.gentlefieldpattern.com/"], :root a[href^="https://s.eunow4u.com/"], :root a[href^="https://random-affiliate.atimaze.com/"], :root #downloadAd:not(:empty), :root #kt_player > div[style$="display: block;"][style*="inset: 0px;"], :root a[href^="https://quotationfirearmrevision.com/"], :root a[href^="https://pubads.g.doubleclick.net/"], :root a[href^="https://prf.hn/click/"][href*="/camref:"] > img, :root a[href^="https://www.dating-finder.com/?ai_d="], :root a[href^="https://serve.awmdelivery.com/"], :root a[href^="https://prf.hn/click/"][href*="/adref:"] > img, :root .page-layout a[href^="https://hashcounts.com/"], :root app-ad, :root [href^="https://ap.octopuspop.com/click/"] > img, :root a[href^="https://postback1win.com/"], :root html[lang] > body#body > * > div.cv-xwrapper > div.cvc > div.cv-inner, :root [href^="https://go.mavrtracktor.com/"], :root a[href^="https://a.adtng.com/"], :root a[href^="https://playnano.online/offerwalls/?ref="], :root a[href^="https://mmwebhandler.aff-online.com/"], :root a[href^="https://www.bet365.com/"][href*="affiliate="], :root a[href^="https://pb-track.com/"], :root a[href^="https://pb-front.com/"], :root a[href^="https://paid.outbrain.com/network/redir?"], :root a[href^="https://streamate.com/landing/click/"], :root div[class^="Adstyled__AdWrapper-"], :root a[href^="https://osfultrbriolenai.info/"], :root a[href^="https://upsups.click/"], :root a[href^="https://ndt5.net/"], :root a[href^="https://natour.naughtyamerica.com/track/"], :root a.poly-title[href^="https://www.polybuzz.ai/"], :root a[href^="https://mediaserver.entainpartners.com/renderBanner.do?"], :root [data-ad-name], :root a[href^="https://loboclick.com/"], :root a[href^="https://lead1.pl/"], :root .cta-button[onclick="openUpdateModal()"], :root a[href^="https://landing.brazzersnetwork.com/"], :root a[href^="https://join.bannedsextapes.com/track/"], :root [href^="https://exi8ef83z9.com/"], :root a[href^="https://jaxofuna.com/"], :root a[href^="https://italarizege.xyz/"], :root .category-ad:not(html):not(body):not(.post), :root a[href^="https://s.happyleafmotion.com/"], :root a[href^="https://identicaldrench.com/"], :root #adsquare:not([style^="position: absolute; left: -5000px"]), :root a[href^="https://golinks.work/"], :root a[href^="https://go.xxxjmp.com"], :root [class^="div-gpt-ad"]:not([style^="width: 1px; height: 1px; position: absolute; left: -10000px; top: -"]), :root a[href^="https://zirdough.net/"], :root [class^="tile-picker__CitrusBannerContainer-sc-"], :root a[href^="https://go.xxxiijmp.com"], :root .ad-link:not(.adsbox), :root a[href^="https://go.xtbaffiliates.com/"], :root a[href^="https://go.xlviirdr.com"], :root div[class$="-adlabel"], :root a[href^="https://go.xlviiirdr.com"], :root a[href^="https://go.xlivrdr.com"], :root a[href^="https://ismlks.com/"], :root .flex a[href^="https://tt.culinar9sync.com/"], :root [href^="https://www.mypillow.com/"] > img, :root a[href^="https://go.xlirdr.com"], :root [data-css-class="dfp-inarticle"], :root a[href^="https://go.tmrjmp.com"], :root a[href^="https://go.markets.com/visit/?bta="], :root a[href^="https://billing.purevpn.com/aff.php"] > img, :root a[href^="https://go.hpyrdr.com/"], :root [data-lnguri^="https://s3.amazonaws.com"], :root a[href^="https://lijavaxa.com/"], :root a[href^="https://go.goaserv.com/"], :root a[href^="https://go.etoro.com/"] > img, :root a[href^="https://go.dmzjmp.com"], :root a[href^="https://www.bang.com/?aff="], :root #mgb-container > #mgb, :root a[href^="https://go.admjmp.com"], :root a[href^="https://get.surfshark.net/aff_c?"][href*="&aff_id="] > img, :root a[href^="https://datewhisper.life/"], :root a[href^="https://click.linksynergy.com/fs-bin/"] > img, :root a[href^="https://get-link.xyz/"], :root a[href^="https://www.mrskin.com/account/"], :root a[id][href="https://hamrocsit.com"][rel^="noopener noreferrer"], :root a[href^="https://www.adskeeper.com"], :root #vidcloud-player > #overlay-container, :root a[data-redirect^="https://paid.outbrain.com/network/redir?"], :root [href^="https://clicks.affstrack.com/"] > img, :root a[href^="https://engine.phn.doublepimp.com/"], :root a[href^="https://dl-protect.net/"], :root a[href*=".foxqck.com/"], :root a[href^="https://ctosrd.com/"], :root a[href^="https://clixtrac.com/"], :root a[href^="https://clicks.pipaffiliates.com/"], :root #ad_footer:not([style^="position: absolute; left: -5000px"]), :root app-advertisement, :root a[href^="https://getmatchedlocally.com/"], :root a[href^="https://clickins.slixa.com/"], :root a[href^="https://combodef.com/"], :root a[href^="https://click.hoolig.app/"], :root a[href^="https://track.totalav.com/"], :root a[href^="https://ctrdwm.com/"], :root img[src^="https://images.purevpnaffiliates.com"], :root a[href^="https://porntubemate.com/"], :root a[href^="https://clickadilla.com/"], :root a[href^="https://click.dtiserv2.com/"], :root a[href^="https://www.adxsrve.com/"], :root a[href^="https://click.Ggpickaff.com/"], :root a[href^="https://go.awdeliverynet.com/"], :root a[href^="https://go.xlvirdr.com"], :root a[href^="https://cam4com.go2cloud.org/"], :root a[onclick^="window.location.replace('https://random-affiliate.atimaze.com/"], :root a[href^="https://bongacams2.com/track?"], :root a[href^="https://t.ajrkm1.com/"], :root #main-content a[href^="https://hub.buzzaffiliates.com/"], :root a[href^="https://bongacams10.com/track?"], :root [href*="passtechusa.com"], :root a[href^="https://bngpt.com/"], :root a[href^="//hoodingluster.com/"], :root a[href^="https://black77854.com/"], :root a[href^="https://rixofa.com/"], :root a[href^="https://best-experience-cool.com/"], :root [data-taboola-options], :root a[href^="https://believessway.com/"], :root a[href^="https://Click.ggpickaff.com/"], :root a[href^="https://banners.livepartners.com/"], :root a[href^="http://revolvemockerycopper.com/"], :root a[href^="https://awptjmp.com/"], :root a[href^="https://join.sexworld3d.com/track/"], :root a[href^="https://track.cam4tracking.com/"], :root a[href^="https://aweptjmp.com/"], :root a[href^="https://ausoafab.net/"], :root #tabVideo > .rmedia, :root a[href^="https://aj1070.online/"], :root a[href^="https://ads.planetwin365affiliate.com/"], :root div[style="text-align:center;"]:has(> a[href="#"][onclick^="var t=document.getElementById('installCode');"], > a[href="#"][onclick^="var t=document.getElementById('crackCode');"]), :root a[href^="https://ads.leovegas.com/"], :root a[href^="https://a.medfoodhome.com/"], :root .nya-slot[style], :root a[href^="https://a.bestcontentweb.top/"], :root a[href^="https://adultfriendfinder.com/go/"], :root a[href^="https://a.bestcontentoperation.top/"], :root a[href^="https://a2.adform.net/"], :root a[href^="https://a.candyai.love/"], :root .banner-img > .pbl, :root [data-m-ad-id], :root a[href^="https://a-ads.com/"], :root [data-testid^="section-AdRowBillboard"], :root .ad-placeholder:not(#filter_ads_by_classname):not(#detect_ad_empire):not(#detect):not(.adsbox), :root broadstreet-zone-container, :root a[href^="https://ak.psaltauw.net/"], :root a[href^="https://1winpb.com/"], :root [href^="https://wsup.ai/"], :root a[href^="https://123-stream.org/"], :root a[href^="https://in.rabbtrk.com/"], :root a[href^="http://www.h4trck.com/"], :root [href^="https://a.acebet.com/api/click?"], :root #video_player ~ div[id] div[style^="position:fixed;inset:0px;z-index:"], :root a[href^="http://www.friendlyduck.com/AF_"], :root .btn-primary[onclick="showVerification()"], :root a[href^="http://partners.etoro.com/"], :root [href="https://chaturbate.jjgirls.com/"] > img, :root body div#notificationPopup.notificationPopupBlock, :root a[href^="http://cam4com.go2cloud.org/aff_c?"], :root a[href^="https://ads.betfair.com/redirect.aspx?"], :root #leader_ad:not(:empty), :root amp-ad-custom, :root [href^="http://referrer.website/"], :root a[href^="http://trk.globwo.online/"], :root .home a[href^="https://s.zline0.com/"], :root a[href^="https://prf.hn/click/"][href*="/creativeref:"] > img, :root a[href*="&maxads="], :root a[href^="https://1betandgonow.com/"], :root a[href^="http://www.adultempire.com/unlimited/promo?"][href*="&partner_id="], :root a-ad, :root a[href^="https://offhandpump.com/"], :root a[href^="http://stickingrepute.com/"], :root #slashboxes > .deals-rail, :root [href^="http://mypillow.com/"] > img, :root a[href^="http://bongacams.com/track?"], :root .fp-ui > a[href][target="_blank"][style^="position: absolute; inset: 0px;"], :root a[href^="//startgaming.net/tienda/" i], :root a[href^="https://a.medfoodsafety.com/"], :root a[href^="//go.eabids.com/"], :root a[href^=" https://www.friendlyduck.com/AF_"], :root [data-cl-spot-id], :root a[href*="/jump/next.php?r="], :root a[href^="https://chaturbate.com/in/?"], :root div[style^="z-index: 999999; background-image: url(\"data:image/gif;base64,"][style$="position: absolute;"], :root [href^="https://affiliate.fastcomet.com/"] > img, :root #banner728x90:not([style^="position: absolute; left: -5000px"]), :root div[id^="lazyad-"], :root a[href^="http://com-1.pro/"], :root [href^="https://www.profitablegatecpm.com/"], :root a[href*=".cfm?domain="][href*="&fp="], :root #vstr ~ #overlay, :root [id^="section-ad-banner"], :root a[href^="https://go.bushheel.com/"], :root a[href^="https://ctjdwm.com/"], :root body > div.mw[role="main"] > .mc, :root a[href^="https://camfapr.com/landing/click/"], :root div[data-ad-wrapper], :root .gnt_em_vp_c[data-g-s="vp_dk"], :root [href="//sexcams.plus/"], :root a[href*="/go.php?a_aid="], :root [id^="google_ads_iframe_"], :root [id^="ad_slider"], :root html#html[sti][vic][lang] > body#allbody, :root [href^="https://www.onclickperformance.com/"], :root a[href^="https://www.goldenfrog.com/vyprvpn?offer_id="][href*="&aff_id="], :root a[href^="https://wmctjd.com/"], :root a[href*="//jjgirls.com/sex/Chaturbate"], :root [id^="ad-wrap-"], :root a[href^="http://sarcasmadvisor.com/"], :root .ad-slot:not(.adsbox):not(.adsbygoogle), :root [href^="https://www.restoro.com/"], :root [href^="https://www.targetingpartner.com/"], :root .close-btn2[onclick="closeAd2()"], :root a[href^="https://join.virtuallust3d.com/"], :root .section-subheader > .section-hotel-prices-header, :root [href^="https://www.hostg.xyz/"] > img, :root a[href^="http://adultfriendfinder.com/go/"], :root a[href^="https://fastestvpn.com/lifetime-special-deal?a_aid="], :root a[href^="https://tour.mrskin.com/"], :root a[href^="https://s.zlink3.com/"], :root a[href^="http://sneakyadministration.com/"], :root .wrapper a[rel~="sponsored"][href^="https://"][href*=".com/"][href*="?key="], :root [href^="https://www.brighteonstore.com/products/"] img, :root citrus-ad-wrapper, :root a[href^="https://go.grinsbest.com/"], :root [href^="https://www.avantlink.com/click.php"] img, :root html.canvas > body.wp-singular + div[popover="manual"], :root #app a[href^="https://s.smartfloralab.com/"], :root a[href^="https://t.acam.link/"], :root a[href^="https://go.strpjmp.com/"], :root [href^="https://url.totaladblock.com/"], :root div[id^="ad-position-"], :root a[href^="https://www.toprevenuegate.com/"], :root a[href^="https://bc.game/"], :root a[href^="https://bngprm.com/"], :root [href^="https://shiftnetwork.infusionsoft.com/go/"] > img, :root a[href^="https://trk.softonixs.xyz/"], :root [href^="https://wct.link/click?"], :root [href^="//look.utndln.com/offer"], :root div[data-adunit], :root app-large-ad, :root [href^="https://turtlebids.irauctions.com/"] img, :root a[href^="https://iqbroker.com/"][href*="?aff="], :root .p-post-ad:not(html):not(body), :root #vplayer ~ img[id][onclick], :root [href^="https://rpwmct.com/"], :root a[href^="https://go.cmtaffiliates.com/"], :root [href^="https://mylead.global/stl/"] > img, :root [data-testid="adBanner-wrapper"], :root [href^="https://optimizedelite.com/"] > img, :root body > .main-wrapper > .main-content > .intro > #checkbox-window, :root [data-uri^="https://s3.amazonaws.com"], :root [href^="https://mypatriotsupply.com/"] > img, :root a[href^="https://go.rmishe.com/"], :root [href^="https://ilovemyfreedoms.com/landing-"], :root a[href^="https://go.xxxijmp.com"], :root [href^="https://istlnkcl.com/"], :root a[href^="https://go.nordvpn.net/aff"] > img, :root #tongkatlol ~ script[src^="/shrinke/js/"] ~ .main-content-box + .content-box > div[id][style^="position: fixed; display: block; width: 100%;"], :root .\[\&_\.gdprAdTransparencyCogWheelButton\]\:\!pjra-z-\[5\], :root [href^="http://clicks.totemcash.com/"], :root a[href^="https://ad.zanox.com/ppc/"] > img, :root [class~="mailpoet_form_popup_overlay"], :root a[href^="https://www.brazzersnetwork.com/landing/"], :root a[href^="https://explore-site.com/"], :root .AdBody:not(body), :root [href^="https://glersakr.com/"], :root a[href^="https://tm-offers.gamingadult.com/"], :root [href^="https://charmingdatings.life/"], :root [data-id^="div-gpt-ad"], :root a[href^="https://tracker.loropartners.com/"], :root [href^="https://awbbjmp.com/"], :root .post-template-default a[href^="https://www.ourdreamersai13.com/"], :root [href^="http://www.mypillow.com/"] > img, :root a[href^="https://join.virtualtaboo.com/track/"], :root [id^="ad_sky"], :root [name^="google_ads_iframe"], :root [href^="https://go.xlrdr.com"], :root [href*="uselnk.com/"], :root a[href^="https://s.cant3am.com/"], :root .nav-item[href^="https://candyai.gg/"], :root [data-testid^="taboola-"], :root #teaser3[style^="width: 100%;height:0;text-align: center;display: scroll;position:fixed;"], :root a[href*=".adglare.net/"], :root a[href^="https://track.1234sd123.com/"], :root zeus-ad, :root [data-testid="prism-ad-wrapper"], :root [href^="https://antiagingbed.com/discount/"] > img, :root a[href*=".adsrv.eacdn.com/"], :root #teaser1[style^="width:autopx;"], :root [href^="https://www.cloudways.com/en/?id"], :root #modal[doskip][prclck], :root a[href^="https://helmethomicidal.com/"], :root iframe.lazyloaded[data-src^="https://rcm-fe.amazon-adsystem.com/"], :root [data-shutterstock-state], :root sellwild-widget, :root a[href^="https://bodelen.com/"], :root a[href*=".g2afse.com/"], :root a[href^="https://go.hpyjmp.com"], :root iframe[scrolling="no"][sandbox*="allow-popups allow-modals"][style^="width: 100%; height: 100%; border: none;"], :root [href^="https://mystore.com/"] > img, :root html[lang] > body.startnew > div#sections > section#section_uname, :root span[data-ez-ph-id], :root [href^="https://track.aftrk1.com/"], :root html[lang] > body:not([style]) > div.captchaBody, :root #adheader:not([style^="position: absolute; left: -5000px"]), :root div[id^="adngin-"], :root [data-rc-widget], :root a[href^="https://stellarcashflow.net/trck/"], :root [data-mobile-ad-id], :root [href^="https://join.playboyplus.com/track/"], :root html > #bw-cf-root, :root [href^="https://go.smljmp.com/"], :root a[href^="https://gamingadlt.com/?offer="], :root a[href^="https://go.bbrdbr.com"], :root a[href^="https://fc.lc/ref/"], :root body.user-clicked[style="cursor: auto;"] > #root > .app-container, :root a[href^="https://pb-imc.com/"], :root a[href^="https://www8.smartadserver.com/"], :root topadblock, :root a[href^="//s.zlinkd.com/"], :root a[href^="https://adclick.g.doubleclick.net/"], :root [data-freestar-ad][id], :root body > .cf-page-wrap, :root [data-dynamic-ads], :root [data-desktop-ad-id], :root body > #rcOverlay > #rcCard, :root [data-d-ad-id], :root [href^="https://track.wg-aff.com/click"], :root a[href^="https://go.rmhfrtnd.com"], :root [data-asg-ins], :root [data-block-type="ad"], :root [onclick*="content.ad/"], :root [href^="https://go.rdrjmp.com/"], :root a[href^="https://snowdayonline.xyz/"], :root a[href^="https://join.dreamsexworld.com/"], :root a[href^="http://join.brokestraightboys.com/track/"], :root div[id^="div-ads-"], :root [href^="https://rapidgator.net/article/premium/ref/"], :root a[href^="https://track.aftrk3.com/"], :root [href^="https://join3.bannedsextapes.com"], :root [href^="https://join.girlsoutwest.com/"], :root html > body.hold-transition.theme-primary.bg-img[style^="background-image"][style*="wallpaperaccess.com"][style*="background-repeat"][style*="background-size"], :root AMP-AD, :root [data-ad-cls], :root .ad-box:not(#ad-banner):not(:empty), :root body > .wrapper > .card-box > #step-1, :root [data-ez-name], :root a[style="width:100%;height:100%;z-index:10000000000000000;position:absolute;top:0;left:0;"], :root .ob_container .item-container-obpd, :root #ads_top:not(a), :root a[href^="https://go.mnaspm.com/"], :root a[href^="https://service.bv-aff-trx.com/"], :root .ad_slot:not(.text-ad), :root #st-ami + div[id][class*=" "], :root a[href^="https://6-partner.com/"], :root [class^="s2nPlayer"], :root a[href^="https://traffdaq.com/"], :root [data-testid="ad_testID"], :root [href^="https://ad.admitad.com/"], :root [href^="https://mypillow.com/"] > img, :root [data-testid="commercial-label-taboola"], :root a[href^="http://tc.tradetracker.net/"] > img, :root [class^="amp-ad-"], :root .ad_unit:not(.text-ad, .adsbox), :root [href="https://clickaine.com"], :root #playerOverlay[style="position:absolute; z-index:3"], :root a[href^="https://www.liquidfire.mobi/"], :root .grid > .container > #aside-promotion, :root DFP-AD, :root #hero + div.marquee-wrap + section#games + section#features + #download, :root #ads-banner:not([style^="position: absolute; left: -5000px"]), :root AD-SLOT, :root a[href^="https://www.googleadservices.com/pagead/aclk?"] > img, :root body > .security-container[style="opacity: 1; transform: translateY(0px);"], :root a[href^="https://a.bestcontentfood.top/"], :root #kt_player > a[target="_blank"], :root [href^="https://zone.gotrackier.com/"], :root .ad-area:not(.text-ad), :root a[href^="https://ab.advertiserurl.com/aff/"], :root #adSpecial:not(:empty), :root a[data-oburl^="https://paid.outbrain.com/network/redir?"], :root .sidebar-ad:not(.adsbygoogle), :root a[href^="https://s.zlinkn.com/"], :root a[href^="https://go.xxxvjmp.com/"], :root .ads_container:not(.text-ad), :root [class^="adDisplay-module"], :root a[href^="https://t.ajrkm3.com/"], :root in-page-message[doskip], :root [href^="https://aads.com/campaigns/"], :root a[href^="https://juicyads.in/"], :root #ad_728:not([style^="position: absolute; left: -5000px"]), :root div[id^="apn_native_ad_slot_"], :root .adhesion:not(body), :root body > div.captcha-container > div.captcha-card, :root ad-shield-ads, :root a[href^="https://hot-growngames.life/"], :root .ad_box:not(.text-ad), :root [href^="https://wap4dollar.com/ad/nonadult/serve.php"], :root [href="https://jdrucker.com/gold"] > img, :root .fp-player > div[style="position: absolute; inset: 0px; overflow: hidden; z-index: 160; background: transparent; display: block;"], :root .ad-wrap:not(#google_ads_iframe_checktag), :root a[href^="https://www.friendlyduck.com/AF_"], :root html[lang="tr"] #aa-wp + .fixed-footer .footer-ad-container, :root [href^="https://ad1.adfarm1.adition.com/"], :root #teaser3[style^="width:autopx;"], :root a[href^="https://gml-grp.com/"], :root a[href^="https://activate-game.com/"], :root .ob_dual_right > .ob_ads_header ~ .odb_div, :root a[href^="https://wittered-mainging.com/"], :root div[id][style^="position: fixed; inset: 0px; z-index: 2147483647; background: black"][style*="opacity: 0.01"], :root #teaser3[style="width: 100%;text-align: center;display: scroll;position:fixed;bottom: 0;margin: 0 auto;z-index: 103;"], :root html[lang="tr"] > body.has-footer-ad.has-pageskin-desktop a.pageskin-click-left, :root [data-revive-zoneid], :root a[href^="https://go.skinstrip.net"][href*="?campaignId="], :root figure.movie-detail-banner div[style="position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; z-index: 999; cursor: pointer;"], :root #teaser2[style^="width:autopx;"], :root a[href^="https://losingoldfry.com/"], :root #player div[style$="cursor: pointer; position: absolute; width: 100%; height: 100%; padding: 1rem; z-index: 2147483647;"], :root div[style="position: fixed; inset: 0px; z-index: 2147483647; pointer-events: auto;"], :root .scroll-fixable.rail-right > .deals-rail, :root div[id^="adrotate_widgets-"], :root .Ad-Container:not(.adsbygoogle) { display: none !important; }</style></head>
+<body class="reveal-viewport" style="--slide-width: 960px; --slide-height: 700px; --slide-scale: 0.8626285714285715;">
+<div class="reveal slide center focused has-horizontal-slides ready" role="application" data-transition-speed="default" data-background-transition="fade" style="">
+<div class="slides" style="width: 960px; height: 700px; inset: 50% auto auto 50%; transform: translate(-50%, -50%) scale(0.862629);">
+
+<!-- ============================================================ -->
+<!-- NASLOVNI SLAJD -->
+<!-- ============================================================ -->
+<section style="top: 194.5px; display: block;" class="present">
+  <div class="naslov-slide" style="padding:40px 30px; text-align:center">
+    <h1 style="color:white;font-size:1.1em;margin:16px 0 10px">
+      Uvod u analizu podataka
+    </h1>
+    <h2 style="color:#d0e8ff;font-size:0.75em;border:none;font-weight:normal;margin-bottom:24px">
+      Auditorne vježbe 9
+    </h2>
+    <div style="background:rgba(255,255,255,0.15);border-radius:8px;padding:16px;margin:16px 0">
+      <p style="color:white;font-size:0.65em;margin:0;font-weight:bold">
+        Vizualizacija podataka
+      </p>
+      <p style="color:#b0d4f1;font-size:0.5em;margin:6px 0 0">
+        Matplotlib I — Osnove vizualizacije i rad sa slikama
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- PODSJETNIK -->
+<!-- ============================================================ -->
+<section style="top: 148px; display: block;" hidden="" aria-hidden="true" class="future">
+  <h2>Podsjetnik — šta smo naučili prošle sedmice?</h2>
+  <div class="cols">
+    <div class="col">
+      <p style="font-size:0.55em;color:#555;font-weight:bold;margin-bottom:8px">
+        Sedmica 8 — Pandas Murder Mystery
+      </p>
+      <ul>
+        <li><code>merge(on="kol")</code> — spajanje tabela</li>
+        <li><code>merge(left_on, right_on)</code> — različita imena kolona</li>
+        <li><code>merge(how="left")</code> — left join</li>
+        <li>Rad s <strong>više dataseta</strong> odjednom</li>
+        <li>Kombinovanje svih pandas vještina</li>
+      </ul>
+    </div>
+    <div class="col">
+      <p style="font-size:0.55em;color:var(--ipit-accent);font-weight:bold;margin-bottom:8px">
+        Sedmica 9 — NOVO
+      </p>
+      <ul>
+        <li><code>matplotlib.pyplot</code> — vizualizacija</li>
+        <li><code>plt.plot()</code>, <code>plt.scatter()</code>, <code>plt.bar()</code></li>
+        <li><code>plt.hist()</code> — distribucije</li>
+        <li><code>plt.imshow()</code> — rad sa slikama</li>
+        <li><code>plt.subplots()</code> — više grafova</li>
+      </ul>
+    </div>
+  </div>
+  <div class="lekcija">
+    <strong>Danas:</strong> Učimo pretvarati brojke u slike — vizualizacija je ključni
+    alat svakog analitičara podataka!
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ZAŠTO VIZUALIZACIJA -->
+<!-- ============================================================ -->
+<section style="top: 126.5px; display: block;" hidden="" aria-hidden="true" class="future">
+  <h2>Zašto vizualizacija?</h2>
+  <p style="font-size:0.65em;text-align:left">
+    Tabela od 1000 redova — teško uočiti trendove.<br>
+    <strong>Jedan grafikon</strong> može zamijeniti 100 linija koda.
+  </p>
+  <div class="cols">
+    <div class="col">
+      <ul>
+        <li>Ljudi procesiraju slike <strong>60.000x brže</strong> nego tekst</li>
+        <li><strong>Anscombe's quartet</strong>: 4 dataseta s istim statistikama — ali potpuno različitim oblikom</li>
+        <li>Vizualizacija otkriva <strong>obrasce</strong>, <strong>outliere</strong> i <strong>trendove</strong></li>
+      </ul>
+    </div>
+    <div class="col">
+      <div class="lekcija">
+        <strong>Matplotlib</strong> — najkorištenija Python biblioteka za vizualizaciju.<br><br>
+        Seaborn, Plotly, Bokeh — svi se nadograđuju na Matplotlib.
+      </div>
+    </div>
+  </div>
+  <div class="dokaz">
+    <strong>“Podaci nam kažu šta se desilo. Vizualizacija nam kaže šta to ZNAČI.”</strong>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- RESURSI DANAS -->
+<!-- ============================================================ -->
+<section style="top: 350px; display: none;" hidden="" aria-hidden="true" class="future">
+  <h2>Naši resursi danas</h2>
+  <table>
+    <tbody><tr><th>Resurs</th><th>Za šta</th></tr>
+    <tr><td><code>imdb_top_1000.csv</code></td><td>Poznati dataset — 1000 najboljih filmova za vježbu grafova</td></tr>
+    <tr><td><code>python.jpg</code></td><td>Slika za demonstraciju rada sa slikama (PIL + imshow)</td></tr>
+    <tr><td>Matplotlib Image Tutorial</td><td>Referenca za rad sa slikama</td></tr>
+  </tbody></table>
+  <div class="lekcija" style="margin-top:16px">
+    <strong>Sedam stvari</strong> koje ćemo naučiti danas:
+    <code>plt.plot()</code>, <code>plt.scatter()</code>,
+    <code>plt.bar()</code>, <code>plt.hist()</code>,
+    <code>plt.imshow()</code>, <code>plt.subplots()</code>,
+    colormaps &amp; stilizacija
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- DIVIDER DIO 1 -->
+<!-- ============================================================ -->
+<section style="top: 350px; display: none;" hidden="" aria-hidden="true" class="future">
+  <div class="divider" style="padding:60px 40px;border-radius:10px;text-align:center">
+    <h2 style="font-size:1em;border:none;color:white">DIO 1 — Demonstracija</h2>
+    <p style="font-size:0.6em;color:#cde">Osnove Matplotlib: prvi grafovi</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- PRIMJER 1: IMPORT + PRVI GRAF -->
+<!-- ============================================================ -->
+<section style="top: 350px; display: none;" hidden="" aria-hidden="true" class="future">
+  <h2>Primjer 1 — Import i prvi graf <span class="novo-badge">NOVO</span></h2>
+  <pre><code class="language-python hljs" data-highlighted="yes"><span class="hljs-keyword">import</span> matplotlib.pyplot <span class="hljs-keyword">as</span> plt
+<span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+<span class="hljs-comment"># Najjednostavniji graf</span>
+x = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>, <span class="hljs-number">5</span>]
+y = [<span class="hljs-number">2</span>, <span class="hljs-number">4</span>, <span class="hljs-number">7</span>, <span class="hljs-number">11</span>, <span class="hljs-number">16</span>]
+
+plt.plot(x, y)
+plt.title(<span class="hljs-string">"Moj prvi graf"</span>)
+plt.xlabel(<span class="hljs-string">"X osa"</span>)
+plt.ylabel(<span class="hljs-string">"Y osa"</span>)
+plt.show()
+</code></pre>
+  <div class="lekcija">
+    <strong>plt.plot()</strong> crta linijski graf<br>
+    <strong>plt.title()</strong>, <strong>plt.xlabel()</strong>, <strong>plt.ylabel()</strong> — dodaju tekst<br>
+    <strong>plt.show()</strong> — prikazuje graf (u Jupyteru opciono s <code>%matplotlib inline</code>)
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- PRIMJER 2: STILIZACIJA -->
+<!-- ============================================================ -->
+<section style="top: 350px; display: none;" hidden="" aria-hidden="true" class="future">
+  <h2>Primjer 2 — Stilizacija linijskog grafa</h2>
+  <pre><code class="language-python hljs" data-highlighted="yes">x = np.linspace(<span class="hljs-number">0</span>, <span class="hljs-number">10</span>, <span class="hljs-number">100</span>)
+
+plt.plot(x, np.sin(x), label=<span class="hljs-string">"sin(x)"</span>, color=<span class="hljs-string">"blue"</span>, linewidth=<span class="hljs-number">2</span>)
+plt.plot(x, np.cos(x), label=<span class="hljs-string">"cos(x)"</span>, color=<span class="hljs-string">"red"</span>, linestyle=<span class="hljs-string">"--"</span>)
+
+plt.title(<span class="hljs-string">"Trigonometrijske funkcije"</span>)
+plt.xlabel(<span class="hljs-string">"x"</span>)
+plt.ylabel(<span class="hljs-string">"f(x)"</span>)
+plt.legend()           <span class="hljs-comment"># prikazuje legendu</span>
+plt.grid(<span class="hljs-literal">True</span>)         <span class="hljs-comment"># dodaje mrežu</span>
+plt.tight_layout()
+plt.show()
+</code></pre>
+  <table>
+    <tbody><tr><th>Parametar</th><th>Šta radi</th><th>Primjeri</th></tr>
+    <tr><td><code>color</code></td><td>Boja linije</td><td><code>"red"</code>, <code>"#FF5733"</code>, <code>"steelblue"</code></td></tr>
+    <tr><td><code>linewidth</code></td><td>Debljina linije</td><td><code>1</code>, <code>2</code>, <code>3</code></td></tr>
+    <tr><td><code>linestyle</code></td><td>Stil linije</td><td><code>"-"</code>, <code>"--"</code>, <code>":"</code>, <code>"-."</code></td></tr>
+    <tr><td><code>label</code></td><td>Ime za legendu</td><td><code>"sin(x)"</code></td></tr>
+    <tr><td><code>marker</code></td><td>Oznaka tačke</td><td><code>"o"</code>, <code>"s"</code>, <code>"^"</code>, <code>"x"</code></td></tr>
+  </tbody></table>
+</section>
+
+<!-- ============================================================ -->
+<!-- PRIMJER 3: SCATTER (IMDB) -->
+<!-- ============================================================ -->
+<section style="top: 350px; display: none;" hidden="" aria-hidden="true" class="future">
+  <h2>Primjer 3 — Scatter plot (IMDB dataset)</h2>
+  <pre><code class="language-python hljs" data-highlighted="yes"><span class="hljs-keyword">import</span> pandas <span class="hljs-keyword">as</span> pd
+<span class="hljs-keyword">import</span> matplotlib.pyplot <span class="hljs-keyword">as</span> plt
+
+df = pd.read_csv(<span class="hljs-string">"imdb_top_1000.csv"</span>)
+
+plt.figure(figsize=(<span class="hljs-number">10</span>, <span class="hljs-number">6</span>))
+plt.scatter(df[<span class="hljs-string">"IMDB_Rating"</span>], df[<span class="hljs-string">"Meta_score"</span>],
+            alpha=<span class="hljs-number">0.5</span>, s=<span class="hljs-number">20</span>, color=<span class="hljs-string">"teal"</span>)
+plt.title(<span class="hljs-string">"IMDB Rating vs Metascore"</span>)
+plt.xlabel(<span class="hljs-string">"IMDB Rating"</span>)
+plt.ylabel(<span class="hljs-string">"Metascore"</span>)
+plt.grid(<span class="hljs-literal">True</span>, alpha=<span class="hljs-number">0.3</span>)
+plt.tight_layout()
+plt.show()
+</code></pre>
+  <div class="lekcija">
+    <strong>alpha</strong> — prozirnost (0.0 = prozirno, 1.0 = puno)<br>
+    <strong>s</strong> — veličina tačaka<br>
+    <strong>figsize=(širina, visina)</strong> — veličina figure u inčima
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- PRIMJER 4: BAR CHART -->
+<!-- ============================================================ -->
+<section style="top: 350px; display: none;" hidden="" aria-hidden="true" class="future">
+  <h2>Primjer 4 — Bar chart (IMDB reditelji)</h2>
+  <pre><code class="language-python hljs" data-highlighted="yes"><span class="hljs-comment"># Top 10 reditelja po broju filmova u top 1000</span>
+top_dirs = df[<span class="hljs-string">"Director"</span>].value_counts().head(<span class="hljs-number">10</span>)
+
+plt.figure(figsize=(<span class="hljs-number">10</span>, <span class="hljs-number">6</span>))
+plt.barh(top_dirs.index, top_dirs.values, color=<span class="hljs-string">"coral"</span>)
+plt.title(<span class="hljs-string">"Top 10 reditelja u IMDB Top 1000"</span>)
+plt.xlabel(<span class="hljs-string">"Broj filmova"</span>)
+plt.gca().invert_yaxis()  <span class="hljs-comment"># prvi na vrhu</span>
+plt.tight_layout()
+plt.show()
+</code></pre>
+  <div class="lekcija">
+    <strong>plt.bar(x, visina)</strong> — vertikalni stupci<br>
+    <strong>plt.barh(y, širina)</strong> — horizontalni stupci (bolje za tekst!)<br>
+    <strong>gca()</strong> = “get current axes” — pristup trenutnom grafu
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- PRIMJER 5: HISTOGRAM -->
+<!-- ============================================================ -->
+<section style="top: 350px; display: none;" hidden="" aria-hidden="true" class="future">
+  <h2>Primjer 5 — Histogram (distribucija ocjena)</h2>
+  <pre><code class="language-python hljs" data-highlighted="yes">plt.figure(figsize=(<span class="hljs-number">10</span>, <span class="hljs-number">5</span>))
+plt.hist(df[<span class="hljs-string">"IMDB_Rating"</span>], bins=<span class="hljs-number">20</span>, color=<span class="hljs-string">"steelblue"</span>,
+         edgecolor=<span class="hljs-string">"white"</span>, alpha=<span class="hljs-number">0.8</span>)
+plt.title(<span class="hljs-string">"Distribucija IMDB ocjena (Top 1000)"</span>)
+plt.xlabel(<span class="hljs-string">"IMDB Rating"</span>)
+plt.ylabel(<span class="hljs-string">"Broj filmova"</span>)
+plt.axvline(df[<span class="hljs-string">"IMDB_Rating"</span>].mean(), color=<span class="hljs-string">"red"</span>,
+            linestyle=<span class="hljs-string">"--"</span>, label=<span class="hljs-string">f"Prosjek: <span class="hljs-subst">{df[<span class="hljs-string">'IMDB_Rating'</span>].mean():<span class="hljs-number">.2</span>f}</span>"</span>)
+plt.legend()
+plt.tight_layout()
+plt.show()
+</code></pre>
+  <div class="lekcija">
+    <strong>bins</strong> — broj “kanti” (stupaca) u histogramu<br>
+    <strong>edgecolor</strong> — boja ivice stupaca<br>
+    <strong>axvline()</strong> — vertikalna linija (npr. za prosjek)
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- PRIMJER 6: SUBPLOTS -->
+<!-- ============================================================ -->
+<section style="top: 350px; display: none;" hidden="" aria-hidden="true" class="future">
+  <h2>Primjer 6 — Subplots (više grafova odjednom)</h2>
+  <pre><code class="language-python hljs" data-highlighted="yes">fig, axes = plt.subplots(<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, figsize=(<span class="hljs-number">14</span>, <span class="hljs-number">5</span>))
+
+<span class="hljs-comment"># Lijevi graf: histogram</span>
+axes[<span class="hljs-number">0</span>].hist(df[<span class="hljs-string">"IMDB_Rating"</span>], bins=<span class="hljs-number">20</span>, color=<span class="hljs-string">"steelblue"</span>)
+axes[<span class="hljs-number">0</span>].set_title(<span class="hljs-string">"Distribucija ocjena"</span>)
+axes[<span class="hljs-number">0</span>].set_xlabel(<span class="hljs-string">"IMDB Rating"</span>)
+
+<span class="hljs-comment"># Desni graf: scatter</span>
+axes[<span class="hljs-number">1</span>].scatter(df[<span class="hljs-string">"IMDB_Rating"</span>], df[<span class="hljs-string">"No_of_Votes"</span>],
+                alpha=<span class="hljs-number">0.3</span>, s=<span class="hljs-number">10</span>, color=<span class="hljs-string">"coral"</span>)
+axes[<span class="hljs-number">1</span>].set_title(<span class="hljs-string">"Rating vs Glasovi"</span>)
+axes[<span class="hljs-number">1</span>].set_xlabel(<span class="hljs-string">"IMDB Rating"</span>)
+axes[<span class="hljs-number">1</span>].set_ylabel(<span class="hljs-string">"Broj glasova"</span>)
+
+plt.tight_layout()
+plt.show()
+</code></pre>
+  <div class="lekcija">
+    <strong>subplots(redovi, kolone)</strong> — kreira mrežu grafova<br>
+    <strong>axes[i]</strong> — pristup pojedinačnom grafu<br>
+    Umjesto <code>plt.title()</code> koristimo <code>axes[i].set_title()</code>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- PREGLED DEMO -->
+<!-- ============================================================ -->
+<section style="top: 350px; display: none;" hidden="" aria-hidden="true" class="future">
+  <h2>Šta smo naučili u demonstraciji?</h2>
+  <table>
+    <tbody><tr><th>Tip grafa</th><th>Funkcija</th><th>Kada koristiti</th></tr>
+    <tr><td>Linijski</td><td><code>plt.plot(x, y)</code></td><td>Trendovi, vremenski nizovi</td></tr>
+    <tr><td>Scatter</td><td><code>plt.scatter(x, y)</code></td><td>Odnos između dvije varijable</td></tr>
+    <tr><td>Bar chart</td><td><code>plt.bar(x, h)</code> / <code>plt.barh()</code></td><td>Poređenje kategorija</td></tr>
+    <tr><td>Histogram</td><td><code>plt.hist(data, bins)</code></td><td>Distribucija jedne varijable</td></tr>
+    <tr><td>Subplots</td><td><code>fig, axes = plt.subplots(r, c)</code></td><td>Više grafova u jednoj figuri</td></tr>
+  </tbody></table>
+  <div class="upozorenje">
+    <strong>Zlatno pravilo:</strong> Svaki graf MORA imati
+    <strong>naslov</strong>, <strong>oznake osa</strong> i biti <strong>čitljiv</strong>!
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- DIVIDER DIO 2 -->
+<!-- ============================================================ -->
+<section style="top: 350px; display: none;" hidden="" aria-hidden="true" class="future">
+  <div class="divider" style="padding:60px 40px;border-radius:10px;text-align:center">
+    <h2 style="font-size:1em;border:none;color:white">DIO 2 — Rad sa slikama</h2>
+    <p style="font-size:0.6em;color:#cde">Matplotlib Image Tutorial: slike su nizovi brojeva</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIKE UVOD -->
+<!-- ============================================================ -->
+<section style="top: 350px; display: none;" hidden="" aria-hidden="true" class="future">
+  <h2>Slike su nizovi brojeva</h2>
+  <p style="font-size:0.62em;text-align:left">
+    Digitalna slika je samo <strong>matrica piksela</strong> —
+    svaki piksel je broj (ili 3 broja za boju).
+  </p>
+  <table>
+    <tbody><tr><th>Tip slike</th><th>Oblik niza (shape)</th><th>Vrijednosti</th></tr>
+    <tr><td>Grayscale (siva)</td><td>(visina, širina)</td><td>0–255 ili 0.0–1.0</td></tr>
+    <tr><td>RGB (boja)</td><td>(visina, širina, 3)</td><td>R, G, B kanali</td></tr>
+    <tr><td>RGBA (+ prozirnost)</td><td>(visina, širina, 4)</td><td>R, G, B, Alpha</td></tr>
+  </tbody></table>
+  <div class="lekcija">
+    <strong>Matplotlib + NumPy</strong> = moćan alat za rad sa slikama<br>
+    <strong>Pillow (PIL)</strong> = biblioteka za učitavanje slika u Python
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- UČITAVANJE SLIKE -->
+<!-- ============================================================ -->
+<section style="top: 350px; display: none;" hidden="" aria-hidden="true" class="future">
+  <h2>Učitavanje i prikaz slike <span class="novo-badge">NOVO</span></h2>
+  <pre><code class="language-python hljs" data-highlighted="yes"><span class="hljs-keyword">from</span> PIL <span class="hljs-keyword">import</span> Image
+<span class="hljs-keyword">import</span> matplotlib.pyplot <span class="hljs-keyword">as</span> plt
+<span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+<span class="hljs-comment"># Učitaj sliku i pretvori u numpy niz</span>
+img = np.asarray(Image.<span class="hljs-built_in">open</span>(<span class="hljs-string">"python.jpg"</span>))
+
+<span class="hljs-built_in">print</span>(<span class="hljs-built_in">type</span>(img))      <span class="hljs-comment"># numpy.ndarray</span>
+<span class="hljs-built_in">print</span>(img.shape)      <span class="hljs-comment"># (visina, širina, 3) — RGB slika</span>
+<span class="hljs-built_in">print</span>(img.dtype)      <span class="hljs-comment"># uint8 — vrijednosti 0-255</span>
+
+<span class="hljs-comment"># Prikaži sliku</span>
+plt.imshow(img)
+plt.title(<span class="hljs-string">"Python — doslovno!"</span>)
+plt.axis(<span class="hljs-string">"off"</span>)       <span class="hljs-comment"># sakrij ose</span>
+plt.show()
+</code></pre>
+  <div class="lekcija">
+    <strong>np.asarray()</strong> pretvara PIL sliku u NumPy niz<br>
+    <strong>plt.imshow()</strong> prikazuje niz kao sliku<br>
+    <strong>plt.axis("off")</strong> sakriva oznake osa — ljepše za slike
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- KANALI + COLORMAPS -->
+<!-- ============================================================ -->
+<section style="top: 350px; display: none;" hidden="" aria-hidden="true" class="future">
+  <h2>Izdvajanje kanala — pseudoboje (colormaps)</h2>
+  <pre><code class="language-python hljs" data-highlighted="yes"><span class="hljs-comment"># Izdvoji samo crveni kanal (index 0)</span>
+red_channel = img[:, :, <span class="hljs-number">0</span>]
+<span class="hljs-built_in">print</span>(red_channel.shape)  <span class="hljs-comment"># (visina, širina) — 2D niz!</span>
+
+<span class="hljs-comment"># Prikaži s default colormap-om (viridis)</span>
+plt.imshow(red_channel)
+plt.colorbar()
+plt.title(<span class="hljs-string">"Crveni kanal — viridis colormap"</span>)
+plt.show()
+
+<span class="hljs-comment"># Prikaži s "hot" colormap-om</span>
+plt.imshow(red_channel, cmap=<span class="hljs-string">"hot"</span>)
+plt.colorbar()
+plt.title(<span class="hljs-string">"Crveni kanal — hot colormap"</span>)
+plt.show()
+</code></pre>
+  <div class="lekcija">
+    <strong>img[:, :, 0]</strong> — array slicing! Sve visine, sve širine, kanal 0 (R)<br>
+    <strong>cmap</strong> — colormap: <code>"viridis"</code>, <code>"hot"</code>, <code>"gray"</code>, <code>"nipy_spectral"</code><br>
+    <strong>colorbar()</strong> — legenda boja (koja boja = koja vrijednost)
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- HISTOGRAM SLIKE -->
+<!-- ============================================================ -->
+<section style="top: 350px; display: none;" hidden="" aria-hidden="true" class="future">
+  <h2>Histogram slike — analiza piksela</h2>
+  <pre><code class="language-python hljs" data-highlighted="yes">red_channel = img[:, :, <span class="hljs-number">0</span>]
+
+fig, axes = plt.subplots(<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, figsize=(<span class="hljs-number">14</span>, <span class="hljs-number">5</span>))
+
+<span class="hljs-comment"># Lijevo: slika</span>
+axes[<span class="hljs-number">0</span>].imshow(img)
+axes[<span class="hljs-number">0</span>].set_title(<span class="hljs-string">"Originalna slika"</span>)
+axes[<span class="hljs-number">0</span>].axis(<span class="hljs-string">"off"</span>)
+
+<span class="hljs-comment"># Desno: histogram piksela</span>
+axes[<span class="hljs-number">1</span>].hist(red_channel.ravel(), bins=<span class="hljs-built_in">range</span>(<span class="hljs-number">256</span>),
+             color=<span class="hljs-string">"red"</span>, alpha=<span class="hljs-number">0.7</span>)
+axes[<span class="hljs-number">1</span>].set_title(<span class="hljs-string">"Histogram crvenog kanala"</span>)
+axes[<span class="hljs-number">1</span>].set_xlabel(<span class="hljs-string">"Vrijednost piksela (0-255)"</span>)
+axes[<span class="hljs-number">1</span>].set_ylabel(<span class="hljs-string">"Broj piksela"</span>)
+
+plt.tight_layout()
+plt.show()
+</code></pre>
+  <div class="lekcija">
+    <strong>ravel()</strong> — pretvara 2D matricu u 1D niz (potrebno za histogram)<br>
+    Histogram pokazuje <strong>distribuciju</strong> intenziteta piksela u slici.
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- KONTRAST - CLIM -->
+<!-- ============================================================ -->
+<section style="top: 350px; display: none;" hidden="" aria-hidden="true" class="future">
+  <h2>Podešavanje kontrasta — clim</h2>
+  <pre><code class="language-python hljs" data-highlighted="yes">fig, axes = plt.subplots(<span class="hljs-number">1</span>, <span class="hljs-number">3</span>, figsize=(<span class="hljs-number">15</span>, <span class="hljs-number">4</span>))
+
+<span class="hljs-comment"># 1. Puni raspon</span>
+axes[<span class="hljs-number">0</span>].imshow(red_channel, cmap=<span class="hljs-string">"gray"</span>)
+axes[<span class="hljs-number">0</span>].set_title(<span class="hljs-string">"Puni raspon (0-255)"</span>)
+
+<span class="hljs-comment"># 2. Sužen raspon — veći kontrast</span>
+axes[<span class="hljs-number">1</span>].imshow(red_channel, cmap=<span class="hljs-string">"gray"</span>, clim=(<span class="hljs-number">50</span>, <span class="hljs-number">200</span>))
+axes[<span class="hljs-number">1</span>].set_title(<span class="hljs-string">"clim=(50, 200)"</span>)
+
+<span class="hljs-comment"># 3. Još uži raspon</span>
+axes[<span class="hljs-number">2</span>].imshow(red_channel, cmap=<span class="hljs-string">"gray"</span>, clim=(<span class="hljs-number">100</span>, <span class="hljs-number">180</span>))
+axes[<span class="hljs-number">2</span>].set_title(<span class="hljs-string">"clim=(100, 180)"</span>)
+
+<span class="hljs-keyword">for</span> ax <span class="hljs-keyword">in</span> axes:
+    ax.axis(<span class="hljs-string">"off"</span>)
+plt.tight_layout()
+plt.show()
+</code></pre>
+  <div class="lekcija">
+    <strong>clim=(min, max)</strong> — “zoom” na dio raspona boja<br>
+    Korisno za isticanje detalja u tamnim/svijetlim dijelovima slike.
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- INTERPOLACIJA -->
+<!-- ============================================================ -->
+<section style="top: 350px; display: none;" hidden="" aria-hidden="true" class="future">
+  <h2>Interpolacija — šta se dešava kad uvećate sliku?</h2>
+  <pre><code class="language-python hljs" data-highlighted="yes"><span class="hljs-comment"># Smanji sliku na 64x64 piksela</span>
+small = Image.<span class="hljs-built_in">open</span>(<span class="hljs-string">"python.jpg"</span>)
+small.thumbnail((<span class="hljs-number">64</span>, <span class="hljs-number">64</span>))
+
+fig, axes = plt.subplots(<span class="hljs-number">1</span>, <span class="hljs-number">3</span>, figsize=(<span class="hljs-number">15</span>, <span class="hljs-number">4</span>))
+
+axes[<span class="hljs-number">0</span>].imshow(small, interpolation=<span class="hljs-string">"nearest"</span>)
+axes[<span class="hljs-number">0</span>].set_title(<span class="hljs-string">"Nearest (pikselizirano)"</span>)
+
+axes[<span class="hljs-number">1</span>].imshow(small, interpolation=<span class="hljs-string">"bilinear"</span>)
+axes[<span class="hljs-number">1</span>].set_title(<span class="hljs-string">"Bilinear (glatkije)"</span>)
+
+axes[<span class="hljs-number">2</span>].imshow(small, interpolation=<span class="hljs-string">"bicubic"</span>)
+axes[<span class="hljs-number">2</span>].set_title(<span class="hljs-string">"Bicubic (najglatkije)"</span>)
+
+<span class="hljs-keyword">for</span> ax <span class="hljs-keyword">in</span> axes:
+    ax.axis(<span class="hljs-string">"off"</span>)
+plt.tight_layout()
+plt.show()
+</code></pre>
+  <div class="lekcija">
+    <strong>Interpolacija</strong> — kako popuniti “praznine” između piksela pri uvećanju<br>
+    <strong>Nearest</strong> = pikselizirano •
+    <strong>Bilinear</strong> = glatkije •
+    <strong>Bicubic</strong> = najglatkije (bolje za fotografije)
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- PREGLED SLIKE -->
+<!-- ============================================================ -->
+<section style="top: 350px; display: none;" hidden="" aria-hidden="true" class="future">
+  <h2>Pregled — rad sa slikama</h2>
+  <table>
+    <tbody><tr><th>Koncept</th><th>Kod</th><th>Šta radi</th></tr>
+    <tr><td>Učitavanje</td><td><code>np.asarray(Image.open("f.jpg"))</code></td><td>Slika → NumPy niz</td></tr>
+    <tr><td>Prikaz</td><td><code>plt.imshow(img)</code></td><td>Prikaži niz kao sliku</td></tr>
+    <tr><td>Kanal</td><td><code>img[:, :, 0]</code></td><td>Izdvoji jedan RGB kanal</td></tr>
+    <tr><td>Colormap</td><td><code>cmap="hot"</code></td><td>Oboji grayscale sliku</td></tr>
+    <tr><td>Colorbar</td><td><code>plt.colorbar()</code></td><td>Legenda boja</td></tr>
+    <tr><td>Kontrast</td><td><code>clim=(min, max)</code></td><td>Podesi raspon boja</td></tr>
+    <tr><td>Histogram</td><td><code>plt.hist(data.ravel(), bins=256)</code></td><td>Distribucija piksela</td></tr>
+    <tr><td>Interpolacija</td><td><code>interpolation="bicubic"</code></td><td>Zaglađivanje piksela</td></tr>
+  </tbody></table>
+</section>
+
+<!-- ============================================================ -->
+<!-- DIVIDER DIO 3 -->
+<!-- ============================================================ -->
+<section style="top: 350px; display: none;" hidden="" aria-hidden="true" class="future">
+  <div class="divider" style="padding:60px 40px;border-radius:10px;text-align:center">
+    <h2 style="font-size:1em;border:none;color:white">DIO 3 — Zadaci za samostalan rad</h2>
+    <p style="font-size:0.6em;color:#cde">IMDB vizualizacije + analiza python.jpg</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ZADATAK 1 -->
+<!-- ============================================================ -->
+<section style="top: 350px; display: none;" hidden="" aria-hidden="true" class="future">
+  <h2>Zadatak 1 — IMDB: Top žanrovi <span class="zadatak-badge">bar chart</span></h2>
+  <ul>
+    <li>Učitajte <code>imdb_top_1000.csv</code></li>
+    <li>Izdvojite <strong>prvi žanr</strong> iz kolone <code>Genre</code>:
+      <code>df["Genre"].str.split(",").str[0]</code></li>
+    <li>Prebrojte filmove po žanru (<code>value_counts()</code>) — top 10</li>
+    <li>Nacrtajte <strong>horizontalni bar chart</strong> s bojom po izboru</li>
+    <li>Dodajte naslov, oznake osa i <code>tight_layout()</code></li>
+  </ul>
+  <div class="upozorenje">
+    <strong>Bonus:</strong> Dodajte broj filmova na svaki stupac koristeći
+    <code>plt.text()</code>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ZADATAK 1 HINT -->
+<!-- ============================================================ -->
+<section style="top: 350px; display: none;" hidden="" aria-hidden="true" class="future">
+  <h2>Zadatak 1 — Podsjetnik <span class="hint-badge">HINT</span></h2>
+  <pre><code class="language-python hljs" data-highlighted="yes">df = pd.read_csv(<span class="hljs-string">"imdb_top_1000.csv"</span>)
+df[<span class="hljs-string">"PrviZanr"</span>] = df[<span class="hljs-string">"Genre"</span>].<span class="hljs-built_in">str</span>.split(<span class="hljs-string">","</span>).<span class="hljs-built_in">str</span>[<span class="hljs-number">0</span>].<span class="hljs-built_in">str</span>.strip()
+
+top_zanrovi = df[<span class="hljs-string">"PrviZanr"</span>].value_counts().head(<span class="hljs-number">10</span>)
+
+plt.figure(figsize=(<span class="hljs-number">10</span>, <span class="hljs-number">6</span>))
+plt.barh(top_zanrovi.index, top_zanrovi.values, color=<span class="hljs-string">"teal"</span>)
+plt.title(<span class="hljs-string">"Top 10 žanrova u IMDB Top 1000"</span>)
+plt.xlabel(<span class="hljs-string">"Broj filmova"</span>)
+plt.gca().invert_yaxis()
+plt.tight_layout()
+plt.show()
+</code></pre>
+  <div class="lekcija">
+    <strong>str.split(",").str[0]</strong> — razdvoji po zarezu, uzmi prvi dio<br>
+    <strong>str.strip()</strong> — ukloni razmake s početka/kraja
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ZADATAK 2 -->
+<!-- ============================================================ -->
+<section style="top: 350px; display: none;" hidden="" aria-hidden="true" class="future">
+  <h2>Zadatak 2 — IMDB: Ocjene kroz decenije <span class="zadatak-badge">line plot</span></h2>
+  <ul>
+    <li>Konvertujte <code>Released_Year</code> u numerički tip:
+      <code>pd.to_numeric(..., errors="coerce")</code></li>
+    <li>Kreirajte kolonu <strong>Decenija</strong>:
+      <code>df["Decenija"] = (df["Released_Year"] // 10) * 10</code></li>
+    <li>Izračunajte <strong>prosječnu ocjenu po deceniji</strong>:
+      <code>df.groupby("Decenija")["IMDB_Rating"].mean()</code></li>
+    <li>Nacrtajte <strong>linijski graf</strong> s tačkama (<code>"o-"</code>)</li>
+    <li>Dodajte mrežu, legendu i naslov</li>
+  </ul>
+  <div class="dokaz">
+    <strong>Pitanje za razmišljanje:</strong> Da li su filmovi nekad bili bolje ocijenjeni?
+    Ili su u top 1000 samo najbolji stariji filmovi?
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ZADATAK 2 HINT -->
+<!-- ============================================================ -->
+<section style="top: 350px; display: none;" hidden="" aria-hidden="true" class="future">
+  <h2>Zadatak 2 — Podsjetnik <span class="hint-badge">HINT</span></h2>
+  <pre><code class="language-python hljs" data-highlighted="yes">df[<span class="hljs-string">"Released_Year"</span>] = pd.to_numeric(df[<span class="hljs-string">"Released_Year"</span>], errors=<span class="hljs-string">"coerce"</span>)
+df[<span class="hljs-string">"Decenija"</span>] = (df[<span class="hljs-string">"Released_Year"</span>] // <span class="hljs-number">10</span>) * <span class="hljs-number">10</span>
+
+prosjek = df.groupby(<span class="hljs-string">"Decenija"</span>)[<span class="hljs-string">"IMDB_Rating"</span>].mean()
+
+plt.figure(figsize=(<span class="hljs-number">10</span>, <span class="hljs-number">5</span>))
+plt.plot(prosjek.index, prosjek.values, <span class="hljs-string">"o-"</span>, color=<span class="hljs-string">"navy"</span>,
+         linewidth=<span class="hljs-number">2</span>, markersize=<span class="hljs-number">8</span>, label=<span class="hljs-string">"Prosječna ocjena"</span>)
+plt.title(<span class="hljs-string">"Prosječna IMDB ocjena po deceniji"</span>)
+plt.xlabel(<span class="hljs-string">"Decenija"</span>)
+plt.ylabel(<span class="hljs-string">"Prosječna ocjena"</span>)
+plt.grid(<span class="hljs-literal">True</span>, alpha=<span class="hljs-number">0.3</span>)
+plt.legend()
+plt.tight_layout()
+plt.show()
+</code></pre>
+  <div class="lekcija">
+    <strong>"o-"</strong> — format string: <code>o</code> = krug, <code>-</code> = puna linija<br>
+    Alternativa: <code>marker="o"</code> + <code>linestyle="-"</code> kao zasebni parametri
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ZADATAK 3 -->
+<!-- ============================================================ -->
+<section style="top: 350px; display: none;" hidden="" aria-hidden="true" class="future">
+  <h2>Zadatak 3 — Subplots: 4 grafa u jednoj figuri <span class="zadatak-badge">subplots</span></h2>
+  <p style="font-size:0.62em;text-align:left">
+    Kreirajte figuru s <strong>2×2</strong> grafova koristeći IMDB dataset:
+  </p>
+  <ul>
+    <li><strong>Gore lijevo:</strong> Histogram <code>IMDB_Rating</code> (bins=20)</li>
+    <li><strong>Gore desno:</strong> Histogram <code>Meta_score</code> (bins=20)</li>
+    <li><strong>Dolje lijevo:</strong> Scatter — <code>IMDB_Rating</code> vs <code>No_of_Votes</code></li>
+    <li><strong>Dolje desno:</strong> Bar chart — top 5 reditelja</li>
+  </ul>
+  <pre><code class="language-python hljs" data-highlighted="yes">fig, axes = plt.subplots(<span class="hljs-number">2</span>, <span class="hljs-number">2</span>, figsize=(<span class="hljs-number">14</span>, <span class="hljs-number">10</span>))
+<span class="hljs-comment"># axes[0, 0] = gore lijevo    axes[0, 1] = gore desno</span>
+<span class="hljs-comment"># axes[1, 0] = dolje lijevo   axes[1, 1] = dolje desno</span>
+</code></pre>
+  <div class="upozorenje">
+    <strong>Svaki graf mora imati naslov i oznake osa!</strong>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ZADATAK 3 HINT -->
+<!-- ============================================================ -->
+<section style="top: 350px; display: none;" hidden="" aria-hidden="true" class="future">
+  <h2>Zadatak 3 — Podsjetnik <span class="hint-badge">HINT</span></h2>
+  <pre><code class="language-python hljs" data-highlighted="yes">fig, axes = plt.subplots(<span class="hljs-number">2</span>, <span class="hljs-number">2</span>, figsize=(<span class="hljs-number">14</span>, <span class="hljs-number">10</span>))
+
+axes[<span class="hljs-number">0</span>, <span class="hljs-number">0</span>].hist(df[<span class="hljs-string">"IMDB_Rating"</span>], bins=<span class="hljs-number">20</span>, color=<span class="hljs-string">"steelblue"</span>)
+axes[<span class="hljs-number">0</span>, <span class="hljs-number">0</span>].set_title(<span class="hljs-string">"Distribucija IMDB ocjena"</span>)
+axes[<span class="hljs-number">0</span>, <span class="hljs-number">0</span>].set_xlabel(<span class="hljs-string">"IMDB Rating"</span>)
+
+axes[<span class="hljs-number">0</span>, <span class="hljs-number">1</span>].hist(df[<span class="hljs-string">"Meta_score"</span>].dropna(), bins=<span class="hljs-number">20</span>, color=<span class="hljs-string">"coral"</span>)
+axes[<span class="hljs-number">0</span>, <span class="hljs-number">1</span>].set_title(<span class="hljs-string">"Distribucija Metascore"</span>)
+axes[<span class="hljs-number">0</span>, <span class="hljs-number">1</span>].set_xlabel(<span class="hljs-string">"Metascore"</span>)
+
+axes[<span class="hljs-number">1</span>, <span class="hljs-number">0</span>].scatter(df[<span class="hljs-string">"IMDB_Rating"</span>], df[<span class="hljs-string">"No_of_Votes"</span>],
+                    alpha=<span class="hljs-number">0.3</span>, s=<span class="hljs-number">10</span>)
+axes[<span class="hljs-number">1</span>, <span class="hljs-number">0</span>].set_title(<span class="hljs-string">"Rating vs Glasovi"</span>)
+axes[<span class="hljs-number">1</span>, <span class="hljs-number">0</span>].set_xlabel(<span class="hljs-string">"IMDB Rating"</span>)
+axes[<span class="hljs-number">1</span>, <span class="hljs-number">0</span>].set_ylabel(<span class="hljs-string">"Broj glasova"</span>)
+
+top5 = df[<span class="hljs-string">"Director"</span>].value_counts().head(<span class="hljs-number">5</span>)
+axes[<span class="hljs-number">1</span>, <span class="hljs-number">1</span>].barh(top5.index, top5.values, color=<span class="hljs-string">"green"</span>)
+axes[<span class="hljs-number">1</span>, <span class="hljs-number">1</span>].set_title(<span class="hljs-string">"Top 5 reditelja"</span>)
+
+plt.tight_layout()
+plt.show()
+</code></pre>
+</section>
+
+<!-- ============================================================ -->
+<!-- ZADATAK 4 -->
+<!-- ============================================================ -->
+<section style="top: 350px; display: none;" hidden="" aria-hidden="true" class="future">
+  <h2>Zadatak 4 — Analiza slike python.jpg <span class="zadatak-badge">imshow</span></h2>
+  <ul>
+    <li>Učitajte <code>python.jpg</code> koristeći PIL i NumPy</li>
+    <li>Ispišite <code>shape</code> i <code>dtype</code> slike</li>
+    <li>Kreirajte figuru s <strong>2×2</strong> grafova:</li>
+  </ul>
+  <table>
+    <tbody><tr><th>Pozicija</th><th>Šta prikazati</th></tr>
+    <tr><td>Gore lijevo</td><td>Originalna slika (<code>plt.imshow(img)</code>)</td></tr>
+    <tr><td>Gore desno</td><td>Zeleni kanal (<code>img[:, :, 1]</code>) s <code>cmap="Greens"</code></td></tr>
+    <tr><td>Dolje lijevo</td><td>Grayscale: <code>gray = img.mean(axis=2)</code> s <code>cmap="gray"</code></td></tr>
+    <tr><td>Dolje desno</td><td>RGB histogram — sva 3 kanala na jednom grafu</td></tr>
+  </tbody></table>
+  <div class="lekcija">
+    <strong>Hint za RGB histogram:</strong>
+    <code>for i, boja in enumerate(["red", "green", "blue"]): ...</code>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ZADATAK 4 HINT -->
+<!-- ============================================================ -->
+<section style="top: 350px; display: none;" hidden="" aria-hidden="true" class="future">
+  <h2>Zadatak 4 — Podsjetnik <span class="hint-badge">HINT</span></h2>
+  <pre><code class="language-python hljs" data-highlighted="yes"><span class="hljs-keyword">from</span> PIL <span class="hljs-keyword">import</span> Image
+<span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+img = np.asarray(Image.<span class="hljs-built_in">open</span>(<span class="hljs-string">"python.jpg"</span>))
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f"Shape: <span class="hljs-subst">{img.shape}</span>, Dtype: <span class="hljs-subst">{img.dtype}</span>"</span>)
+
+fig, axes = plt.subplots(<span class="hljs-number">2</span>, <span class="hljs-number">2</span>, figsize=(<span class="hljs-number">12</span>, <span class="hljs-number">10</span>))
+
+axes[<span class="hljs-number">0</span>, <span class="hljs-number">0</span>].imshow(img)
+axes[<span class="hljs-number">0</span>, <span class="hljs-number">0</span>].set_title(<span class="hljs-string">"Original"</span>)
+axes[<span class="hljs-number">0</span>, <span class="hljs-number">0</span>].axis(<span class="hljs-string">"off"</span>)
+
+axes[<span class="hljs-number">0</span>, <span class="hljs-number">1</span>].imshow(img[:, :, <span class="hljs-number">1</span>], cmap=<span class="hljs-string">"Greens"</span>)
+axes[<span class="hljs-number">0</span>, <span class="hljs-number">1</span>].set_title(<span class="hljs-string">"Zeleni kanal"</span>)
+axes[<span class="hljs-number">0</span>, <span class="hljs-number">1</span>].axis(<span class="hljs-string">"off"</span>)
+
+gray = img.mean(axis=<span class="hljs-number">2</span>)
+axes[<span class="hljs-number">1</span>, <span class="hljs-number">0</span>].imshow(gray, cmap=<span class="hljs-string">"gray"</span>)
+axes[<span class="hljs-number">1</span>, <span class="hljs-number">0</span>].set_title(<span class="hljs-string">"Grayscale"</span>)
+axes[<span class="hljs-number">1</span>, <span class="hljs-number">0</span>].axis(<span class="hljs-string">"off"</span>)
+
+<span class="hljs-keyword">for</span> i, boja <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>([<span class="hljs-string">"red"</span>, <span class="hljs-string">"green"</span>, <span class="hljs-string">"blue"</span>]):
+    axes[<span class="hljs-number">1</span>, <span class="hljs-number">1</span>].hist(img[:, :, i].ravel(), bins=<span class="hljs-number">256</span>,
+                     color=boja, alpha=<span class="hljs-number">0.5</span>, label=boja.upper())
+axes[<span class="hljs-number">1</span>, <span class="hljs-number">1</span>].set_title(<span class="hljs-string">"RGB Histogram"</span>)
+axes[<span class="hljs-number">1</span>, <span class="hljs-number">1</span>].legend()
+
+plt.tight_layout()
+plt.show()
+</code></pre>
+</section>
+
+<!-- ============================================================ -->
+<!-- ZADATAK 5 -->
+<!-- ============================================================ -->
+<section style="top: 350px; display: none;" hidden="" aria-hidden="true" class="future">
+  <h2>Zadatak 5 — Mini Challenge: Najbolji grafikon</h2>
+  <p style="font-size:0.62em;text-align:left">
+    Izaberite <strong>jedno</strong> pitanje i kreirajte najljepši mogući grafikon:
+  </p>
+  <ul>
+    <li><strong>a)</strong> “Koji žanrovi zarađuju najviše?” — bar chart prosječnog Gross-a</li>
+    <li><strong>b)</strong> “Koliko filmova po deceniji?” — bar/line chart</li>
+    <li><strong>c)</strong> “Koji reditelj ima najbolji rating?” — bar chart (min 3 filma)</li>
+    <li><strong>d)</strong> “python.jpg kroz razne colormap-e” — 6 subplots</li>
+  </ul>
+  <div class="upozorenje">
+    <strong>Pravila:</strong> Naslov + oznake osa + legenda (ako treba)
+    + smislene boje + čitljiva veličina (<code>figsize</code>)
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- PRIMJER MINI CHALLENGE -->
+<!-- ============================================================ -->
+<section style="top: 350px; display: none;" hidden="" aria-hidden="true" class="future">
+  <h2>Mini Challenge — Primjer odlične vizualizacije</h2>
+  <pre><code class="language-python hljs" data-highlighted="yes">df[<span class="hljs-string">"Released_Year"</span>] = pd.to_numeric(df[<span class="hljs-string">"Released_Year"</span>], errors=<span class="hljs-string">"coerce"</span>)
+df[<span class="hljs-string">"Decenija"</span>] = (df[<span class="hljs-string">"Released_Year"</span>] // <span class="hljs-number">10</span>) * <span class="hljs-number">10</span>
+po_deceniji = df.groupby(<span class="hljs-string">"Decenija"</span>).size()
+
+plt.figure(figsize=(<span class="hljs-number">10</span>, <span class="hljs-number">5</span>))
+bars = plt.bar(po_deceniji.index.astype(<span class="hljs-built_in">int</span>), po_deceniji.values,
+               width=<span class="hljs-number">8</span>, color=<span class="hljs-string">"steelblue"</span>, edgecolor=<span class="hljs-string">"white"</span>)
+
+<span class="hljs-comment"># Dodaj brojeve na svaki stupac</span>
+<span class="hljs-keyword">for</span> bar <span class="hljs-keyword">in</span> bars:
+    plt.text(bar.get_x() + bar.get_width()/<span class="hljs-number">2</span>,
+             bar.get_height() + <span class="hljs-number">5</span>,
+             <span class="hljs-built_in">str</span>(<span class="hljs-built_in">int</span>(bar.get_height())),
+             ha=<span class="hljs-string">"center"</span>, fontsize=<span class="hljs-number">9</span>)
+
+plt.title(<span class="hljs-string">"Broj filmova u IMDB Top 1000 po deceniji"</span>, fontsize=<span class="hljs-number">14</span>)
+plt.xlabel(<span class="hljs-string">"Decenija"</span>)
+plt.ylabel(<span class="hljs-string">"Broj filmova"</span>)
+plt.tight_layout()
+plt.show()
+</code></pre>
+</section>
+
+<!-- ============================================================ -->
+<!-- DIVIDER DIO 4 -->
+<!-- ============================================================ -->
+<section style="top: 350px; display: none;" hidden="" aria-hidden="true" class="future">
+  <div class="divider" style="padding:60px 40px;border-radius:10px;text-align:center">
+    <h2 style="font-size:1em;border:none;color:white">DIO 4 — Pregled i zaključak</h2>
+    <p style="font-size:0.6em;color:#cde">Šta smo naučili danas</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- PREGLED KONCEPATA -->
+<!-- ============================================================ -->
+<section style="top: 350px; display: none;" hidden="" aria-hidden="true" class="future">
+  <h2>Pregled novih koncepata</h2>
+  <table>
+    <tbody><tr><th>Novi koncept</th><th>Opis</th><th>Gdje smo koristili</th></tr>
+    <tr><td><code>plt.plot(x, y)</code></td><td>Linijski graf</td><td>Primjeri 1-2, Zadatak 2</td></tr>
+    <tr><td><code>plt.scatter(x, y)</code></td><td>Scatter plot</td><td>Primjer 3, Zadatak 3</td></tr>
+    <tr><td><code>plt.bar()</code> / <code>plt.barh()</code></td><td>Stupčasti graf</td><td>Primjer 4, Zadatak 1</td></tr>
+    <tr><td><code>plt.hist(data, bins)</code></td><td>Histogram</td><td>Primjer 5, Zadatak 3</td></tr>
+    <tr><td><code>plt.subplots(r, c)</code></td><td>Mreža grafova</td><td>Primjer 6, Zadaci 3-4</td></tr>
+    <tr><td><code>plt.imshow(niz)</code></td><td>Prikaz slike</td><td>DIO 2, Zadatak 4</td></tr>
+    <tr><td><code>cmap</code>, <code>clim</code>, <code>colorbar</code></td><td>Mape boja i kontrast</td><td>DIO 2</td></tr>
+    <tr><td><code>Image.open()</code> + <code>np.asarray()</code></td><td>Učitavanje slike</td><td>DIO 2, Zadatak 4</td></tr>
+    <tr><td><code>figsize</code>, <code>alpha</code>, <code>grid</code></td><td>Stilizacija grafova</td><td>Svi primjeri</td></tr>
+  </tbody></table>
+</section>
+
+<!-- ============================================================ -->
+<!-- ŠTA SMO NAUČILI -->
+<!-- ============================================================ -->
+<section style="top: 350px; display: none;" hidden="" aria-hidden="true" class="future">
+  <h2>Šta smo danas naučili?</h2>
+  <ul>
+    <li><strong>Matplotlib</strong> je osnovna Python biblioteka za vizualizaciju —
+      <code>import matplotlib.pyplot as plt</code></li>
+    <li><strong>5 tipova grafova:</strong> plot, scatter, bar, hist, imshow — svaki za drugu svrhu</li>
+    <li><strong>Subplots</strong> omogućavaju više grafova u jednoj figuri</li>
+    <li><strong>Slike su NumPy nizovi</strong> — možemo ih analizirati, filtrirati, transformisati</li>
+    <li><strong>Colormaps</strong> pretvaraju brojeve u boje — korisno za grayscale i heatmape</li>
+    <li><strong>Svaki graf mora biti čitljiv</strong> — naslov, oznake osa, legenda, odgovarajuća veličina</li>
+  </ul>
+  <div class="dokaz">
+    <strong>“Jedan dobar grafikon vrijedi više od hiljadu redova u tabeli.”</strong>
+  </div>
+</section>
+
+
+</div><!-- .slides -->
+<div class="backgrounds"><div class="slide-background present" data-loaded="true" style="display: block;"><div class="slide-background-content"></div></div><div class="slide-background future" data-loaded="true" style="display: block;"><div class="slide-background-content"></div></div><div class="slide-background future" data-loaded="true" style="display: block;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div><div class="slide-background future" style="display: none;"><div class="slide-background-content"></div></div></div><div class="slide-number" style="display: block;"><a href="https://ipi-nastava.ba/moodle/pluginfile.php/15830/mod_resource/content/1/UuAP%20-%20Auditorne%209.html#/">
+					<span class="slide-number-a">1</span>
+					</a></div><aside class="controls" data-controls-layout="bottom-right" data-controls-back-arrows="faded" style="display: block;"><button class="navigate-left" aria-label="previous slide" disabled="disabled"><div class="controls-arrow"></div></button>
+			<button class="navigate-right enabled highlight" aria-label="next slide"><div class="controls-arrow"></div></button>
+			<button class="navigate-up" aria-label="above slide" disabled="disabled"><div class="controls-arrow"></div></button>
+			<button class="navigate-down" aria-label="below slide" disabled="disabled"><div class="controls-arrow"></div></button></aside><div class="progress" style="display: block;"><span style="transform: scaleX(0);"></span></div><div class="speaker-notes" data-prevent-swipe="" tabindex="0"></div><div class="pause-overlay"><button class="resume-button">Resume presentation</button></div><div class="aria-status" aria-live="polite" aria-atomic="true" style="position: absolute; height: 1px; width: 1px; overflow: hidden; clip: rect(1px, 1px, 1px, 1px);">Uvod u analizu podataka Auditorne vježbe 9 Vizualizacija podataka Matplotlib I — Osnove vizualizacije i rad sa slikama </div></div><!-- .reveal -->
+
+<script src="./reveal.min.js.download"></script>
+<script src="./highlight.min.js.download"></script>
+<script src="./python.min.js.download"></script>
+<script>
+Reveal.initialize({
+  hash: true,
+  slideNumber: true,
+  transition: 'slide',
+  plugins: []
+});
+// Highlight.js
+document.querySelectorAll('pre code').forEach(block => hljs.highlightElement(block));
+</script>
+
+
+</body></html>
